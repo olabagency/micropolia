@@ -66,11 +66,21 @@ describe('place publique', () => {
     expect(list).toHaveLength(2);
   });
 
+  it('garde en ligne jusqu’à une heure après le dernier signal', async () => {
+    await here(alice);
+    await here(bob);
+    await db.query(
+      "update public.character_presence set seen_at = now() - interval '59 minutes' where character_id = $1",
+      [bob.id],
+    );
+    expect(await online(alice)).toHaveLength(2);
+  });
+
   it('oublie ceux qui ne donnent plus signe de vie', async () => {
     await here(alice);
     await here(bob);
     await db.query(
-      "update public.character_presence set seen_at = now() - interval '4 minutes' where character_id = $1",
+      "update public.character_presence set seen_at = now() - interval '61 minutes' where character_id = $1",
       [bob.id],
     );
     expect((await online(alice)).map((row) => row.id)).toEqual([alice.id]);

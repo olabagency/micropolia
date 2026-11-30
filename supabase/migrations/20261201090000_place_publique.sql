@@ -1,6 +1,6 @@
 -- P1 — Place publique : joueurs connectés, et page métier avec présentation.
 -- La présence est un signal envoyé par l'app toutes les minutes ; est « connecté » qui
--- l'a envoyé il y a moins de 3 minutes. Aucun chat. Les règles de visibilité sont celles
+-- l'a envoyé il y a moins d'une heure, pour que les joueurs restent affichés longtemps. Aucun chat. Les règles de visibilité sont celles
 -- des profils : un personnage masqué ou bloqué n'apparaît pas.
 
 -- 1. Tables ------------------------------------------------------------------------------
@@ -54,7 +54,7 @@ as $$
   from public.character_presence p
   join public.characters c on c.id = p.character_id
   left join public.character_work w on w.character_id = c.id
-  where p.seen_at > now() - interval '3 minutes'
+  where p.seen_at > now() - interval '1 hour'
     and c.kind = 'player' and private.can_view(c.id)
     and private.my_character_id() is not null
   order by c.first_name, c.last_name, c.id
