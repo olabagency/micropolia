@@ -8,3 +8,22 @@ const time = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digi
 export function formatCityDate(date: Date): string {
   return `${day.format(date)} ${CITY_YEAR} · ${time.format(date)}`;
 }
+
+const weekday = new Intl.DateTimeFormat('fr-FR', { weekday: 'long' });
+const month = new Intl.DateTimeFormat('fr-FR', { month: 'long' });
+
+/** Pièces de la date du jour pour la carte Agenda. */
+export function cityDayParts(date: Date) {
+  return {
+    weekday: weekday.format(date),
+    day: date.getDate(),
+    month: month.format(date),
+    year: CITY_YEAR,
+  };
+}
+
+/** Date et heure d'une connexion, dans l'année de la cité. */
+export function formatSeen(date: Date): string {
+  const short = new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit' });
+  return `${short.format(date)}/${CITY_YEAR} ${time.format(date)}`;
+}

@@ -219,6 +219,11 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 - Ouverts : Chez moi, Quartier des affaires (travail), Place des services, Centre commercial (ex-Boutique, `/centre-commercial`), Place publique. Les autres lieux sont marqués « Bientôt ».
 - La liste sous le plan porte les noms et la navigation au clavier. Lots, hauteurs et couleurs des lieux : `src/features/city/places.ts` ; géométrie : `iso.ts` ; zoom et déplacement : `viewport.ts`.
 
+### Place publique (structure inspirée d'une capture fournie le 1er décembre 2026)
+
+- Structure reprise, style non repris : bandeau de titre, carte **Agenda** (jour, mois, année 2150, événements du jour : aucun pour l'instant), puis onglet **Citoyens en ligne** avec recherche, tri (nom, connexion récente, âge) et une ligne par joueur : nom coloré (bleu homme, rose femme, avec libellé), âge et métier, bouton **Actions** (profil, page métier, signaler, bloquer), heure de dernière connexion.
+- Pas repris, faute de données ou par choix : nombre de visiteurs d'un profil, rang, statut familial. Un joueur reste affiché une heure après son dernier signal.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

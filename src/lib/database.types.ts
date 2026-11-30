@@ -1234,11 +1234,13 @@ export type Database = {
       online_players: {
         Args: never
         Returns: {
+          age: number
           character_id: string
           first_name: string
           is_mine: boolean
           job_key: string | null
           last_name: string
+          seen_at: string
           sex: string
         }[]
       }

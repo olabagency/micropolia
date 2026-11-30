@@ -110,6 +110,16 @@ describe('place publique', () => {
   });
 });
 
+it('donne l’âge et l’heure de dernière connexion', async () => {
+  await here(alice);
+  const rows = await query<{ age: number; seen_at: string }>(
+    alice.userId,
+    'select age, seen_at from public.online_players()',
+  );
+  expect(rows[0]!.age).toBe(18);
+  expect(Date.now() - new Date(rows[0]!.seen_at).getTime()).toBeLessThan(60_000);
+});
+
 describe('page métier', () => {
   const page = (viewer: Who, target: Who) =>
     query<{ job_key: string; presentation: string; price_cents: string; offering: boolean }>(
