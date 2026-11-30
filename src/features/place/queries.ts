@@ -10,7 +10,10 @@ export function usePresenceHeartbeat(characterId: string | undefined) {
     if (!characterId) return;
     const beat = () => {
       if (document.visibilityState === 'hidden') return;
-      void requireSupabase().rpc('touch_presence', { p_character_id: characterId });
+      // L'appel ne part que si on attend son résultat : sans « then », rien n'est envoyé.
+      void requireSupabase()
+        .rpc('touch_presence', { p_character_id: characterId })
+        .then(() => undefined);
     };
     beat();
     const timer = window.setInterval(beat, HEARTBEAT_MS);
