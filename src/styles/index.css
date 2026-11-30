@@ -43,6 +43,12 @@
   --color-pegre: var(--pegre-strong);
   --color-pegre-tint: var(--pegre-tint);
   --color-pegre-text: var(--pegre-text);
+  --color-homme: var(--homme-strong);
+  --color-homme-tint: var(--homme-tint);
+  --color-homme-text: var(--homme-text);
+  --color-femme: var(--femme-strong);
+  --color-femme-tint: var(--femme-tint);
+  --color-femme-text: var(--femme-text);
 
   --radius-card: 24px;
   --radius-control: 14px;

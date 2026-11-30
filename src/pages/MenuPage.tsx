@@ -1,4 +1,4 @@
-import { LogOut, ShieldCheck, ShoppingBag, UserRound } from 'lucide-react';
+import { Landmark, LogOut, ShieldCheck, ShoppingBag, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button, buttonStyles, Card } from '../components/ui';
@@ -20,6 +20,10 @@ export function MenuPage() {
       <Link to="/boutique" className={buttonStyles.primary}>
         <ShoppingBag aria-hidden size={18} />
         {t('nav.shop')}
+      </Link>
+      <Link to="/place" className={buttonStyles.primary}>
+        <Landmark aria-hidden size={18} />
+        {t('nav.place')}
       </Link>
       <Link to="/profil" className={buttonStyles.secondary}>
         <UserRound aria-hidden size={18} />

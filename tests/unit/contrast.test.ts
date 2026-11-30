@@ -24,7 +24,9 @@ function contrast(a: string, b: string): number {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-const domains = 'economie vie famille memoire social politique justice pegre'.split(' ');
+const domains = 'economie vie famille memoire social politique justice pegre homme femme'.split(
+  ' ',
+);
 const pairs: [string, string, number][] = [
   ...['page', 'page-glow-1', 'page-glow-2', 'card'].flatMap((bg): [string, string, number][] =>
     ['heading', 'ink', 'muted', 'link'].map((fg) => [fg, bg, 4.5]),

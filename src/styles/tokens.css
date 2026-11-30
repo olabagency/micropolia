@@ -49,6 +49,14 @@
   --pegre-strong: #c2410c;
   --pegre-tint: #feedde;
   --pegre-text: #9a3412;
+
+  /* Place publique : bleu pour les hommes, rose pour les femmes. */
+  --homme-strong: #1d4ed8;
+  --homme-tint: #e2ebfd;
+  --homme-text: #1d4ed8;
+  --femme-strong: #be185d;
+  --femme-tint: #fce6f1;
+  --femme-text: #be185d;
 }
 
 :root[data-theme='dark'] {
@@ -87,4 +95,9 @@
   --justice-text: #b4d0fe;
   --pegre-tint: #4a210e;
   --pegre-text: #fdba8c;
+
+  --homme-tint: #183269;
+  --homme-text: #b4d0fe;
+  --femme-tint: #4c1433;
+  --femme-text: #f9a8d4;
 }

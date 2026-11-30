@@ -12,6 +12,7 @@ import {
 import { minutesLeft } from '../features/needs/state';
 import { PlayerActions } from '../features/moderation/PlayerActions';
 import { useEffectsText } from '../features/needs/useEffectsText';
+import { JobPresentationEditor } from '../features/place/JobPresentationEditor';
 import { useNow } from '../lib/useNow';
 
 const ICONS: Record<JobKey, LucideIcon> = { courier: Bike, clerk: Store, gardener: Sprout };
@@ -69,6 +70,7 @@ function Jobs({ characterId, state, updatedAt }: Props) {
       ) : (
         <p className="text-muted">{t('work.choose')}</p>
       )}
+      {current && <JobPresentationEditor characterId={characterId} />}
       {requests.data && requests.data.length > 0 && (
         <Card>
           <h2 className="text-xl">{t('work.requests', { count: requests.data.length })}</h2>

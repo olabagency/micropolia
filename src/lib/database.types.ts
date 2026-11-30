@@ -1216,6 +1216,37 @@ export type Database = {
         Args: { p_character_id: string; p_open: boolean }
         Returns: undefined
       }
+      job_page: {
+        Args: { p_character_id: string }
+        Returns: {
+          character_id: string
+          effects: Json
+          first_name: string
+          is_mine: boolean
+          job_key: string
+          last_name: string
+          offering: boolean
+          presentation: string
+          price_cents: number
+          sex: string
+        }[]
+      }
+      online_players: {
+        Args: never
+        Returns: {
+          character_id: string
+          first_name: string
+          is_mine: boolean
+          job_key: string | null
+          last_name: string
+          sex: string
+        }[]
+      }
+      save_job_presentation: {
+        Args: { p_body: string; p_character_id: string }
+        Returns: undefined
+      }
+      touch_presence: { Args: { p_character_id: string }; Returns: undefined }
     }
     Enums: {
       [_ in never]: never

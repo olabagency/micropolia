@@ -3,6 +3,7 @@ import {
   Briefcase,
   HandHeart,
   House,
+  Landmark,
   LogOut,
   Menu,
   ShoppingBag,
@@ -13,11 +14,13 @@ import { NavLink, Outlet } from 'react-router';
 import { useSignOut } from '../features/auth/useSignOut';
 import { useMyCharacters } from '../features/character/queries';
 import { useIncomingRequests } from '../features/economy/queries';
+import { usePresenceHeartbeat } from '../features/place/queries';
 import { ThemePicker } from '../features/theme/ThemePicker';
 import { Logo } from './Logo';
 import { Button } from './ui';
 
-type NavLabel = 'nav.home' | 'nav.housing' | 'nav.work' | 'nav.services' | 'nav.shop' | 'nav.menu';
+type NavLabel =
+  'nav.home' | 'nav.place' | 'nav.housing' | 'nav.work' | 'nav.services' | 'nav.shop' | 'nav.menu';
 type NavItem = { to: string; label: NavLabel; icon: LucideIcon };
 
 // Une entrée s'ajoute seulement quand son écran existe (voir DESIGN.md).
@@ -27,8 +30,9 @@ const WORK: NavItem = { to: '/travail', label: 'nav.work', icon: Briefcase };
 const SERVICES: NavItem = { to: '/services', label: 'nav.services', icon: HandHeart };
 const SHOP: NavItem = { to: '/boutique', label: 'nav.shop', icon: ShoppingBag };
 
+const PLACE: NavItem = { to: '/place', label: 'nav.place', icon: Landmark };
 const MENU: NavItem = { to: '/menu', label: 'nav.menu', icon: Menu };
-const SIDEBAR: NavItem[] = [HOME, HOUSING, WORK, SERVICES, SHOP, MENU];
+const SIDEBAR: NavItem[] = [HOME, PLACE, HOUSING, WORK, SERVICES, SHOP, MENU];
 // Sur mobile, la boutique passe par le menu : cinq entrées au plus.
 const BOTTOM_BAR: NavItem[] = [HOME, HOUSING, WORK, SERVICES, MENU];
 
@@ -36,6 +40,7 @@ export function AppShell() {
   const { t } = useTranslation();
   const signOut = useSignOut();
   const characterId = useMyCharacters().data?.[0]?.id;
+  usePresenceHeartbeat(characterId);
   const pending = useIncomingRequests(characterId).data?.length ?? 0;
   /** Seul « Travail » signale des demandes en attente. */
   const alertFor = (to: string) => (to === '/travail' ? pending : 0);
