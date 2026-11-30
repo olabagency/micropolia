@@ -8,6 +8,7 @@ import { economyErrorKey, formatMoney, type EconomyState } from '../features/eco
 import { minutesLeft } from '../features/needs/state';
 import { PlayerActions } from '../features/moderation/PlayerActions';
 import { useEffectsText } from '../features/needs/useEffectsText';
+import { Link } from 'react-router';
 import { useNow } from '../lib/useNow';
 
 type RequestStatus = 'pending' | 'accepted' | 'refused' | 'cancelled' | 'expired';
@@ -122,6 +123,13 @@ function Services({ characterId, state }: { characterId: string; state: EconomyS
                   >
                     {label}
                   </Button>
+                  <Link
+                    to={`/profil/${service.provider_id}`}
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-link underline"
+                    aria-label={`${t('profile.see')} : ${name}`}
+                  >
+                    {t('profile.see')}
+                  </Link>
                   <PlayerActions characterId={service.provider_id} name={name} />
                 </div>
               </Card>

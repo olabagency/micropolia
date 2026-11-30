@@ -1126,6 +1126,96 @@ export type Database = {
         Args: { p_character_id: string; p_item_key: string }
         Returns: undefined
       }
+      comment_moderation_queue: {
+        Args: never
+        Returns: {
+          author_name: string
+          body: string
+          comment_id: number
+          hidden: boolean
+          profile_name: string
+          reasons: string[]
+          reports: number
+        }[]
+      }
+      decide_comment: {
+        Args: { p_action: string; p_character_id: string; p_comment_id: number }
+        Returns: undefined
+      }
+      delete_comment: {
+        Args: { p_author_id: string; p_comment_id: number }
+        Returns: undefined
+      }
+      moderate_comment: {
+        Args: { p_action: string; p_comment_id: number }
+        Returns: undefined
+      }
+      my_profile: {
+        Args: { p_character_id: string }
+        Returns: {
+          banner: string | null
+          bio: string | null
+          comments_open: boolean
+          draft_banner: string
+          draft_bio: string
+          draft_mood: string | null
+          mood: string | null
+          pending_comments: number
+          published_at: string | null
+        }[]
+      }
+      post_comment: {
+        Args: { p_author_id: string; p_body: string; p_profile_id: string }
+        Returns: undefined
+      }
+      profile_comments_for: {
+        Args: { p_profile_id: string }
+        Returns: {
+          author_id: string
+          author_name: string
+          body: string
+          created_at: string
+          id: number
+          mine: boolean
+          status: string
+        }[]
+      }
+      public_profile: {
+        Args: { p_character_id: string }
+        Returns: {
+          age: number
+          avatar: Json
+          banner: string | null
+          bio: string | null
+          character_id: string
+          comments_open: boolean
+          first_name: string
+          is_mine: boolean
+          job_key: string | null
+          last_name: string
+          member_since: string
+          mood: string | null
+          published: boolean
+        }[]
+      }
+      publish_profile: { Args: { p_character_id: string }; Returns: undefined }
+      report_comment: {
+        Args: { p_comment_id: number; p_reason: string }
+        Returns: undefined
+      }
+      save_profile_draft: {
+        Args: {
+          p_banner: string
+          p_bio: string
+          p_character_id: string
+          p_mood: string | null
+        }
+        Returns: undefined
+      }
+      set_comments_open: {
+        Args: { p_character_id: string; p_open: boolean }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
