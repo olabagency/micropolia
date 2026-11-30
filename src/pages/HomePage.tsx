@@ -5,7 +5,7 @@ import { Card } from '../components/ui';
 import { AvatarImage } from '../features/character/AvatarImage';
 import { parseAvatar } from '../features/character/avatar';
 import { useMyCharacters } from '../features/character/queries';
-import { CityMap } from '../features/city/CityMap';
+import { CityExplorer } from '../features/city/CityExplorer';
 import { NeedsPanel } from '../features/needs/NeedsPanel';
 import { WalletPill } from '../features/economy/EconomyPage';
 import { useEconomy } from '../features/economy/queries';
@@ -44,7 +44,20 @@ export function HomePage() {
           <HomeWallet characterId={character.id} />
         </div>
       </header>
-      <CityMap />
+      <section aria-labelledby="city-title" className="grid gap-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="city-title" className="text-xl">
+            {t('city.title')}
+          </h2>
+          <Link
+            to="/plan"
+            className="inline-flex min-h-11 items-center font-semibold text-link underline"
+          >
+            {t('city.open')}
+          </Link>
+        </div>
+        <CityExplorer interactive={false} className="h-[300px] sm:h-[400px]" />
+      </section>
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
         {/* Sur mobile, les besoins passent avant le portrait. */}
         <div className="order-2 md:order-1">

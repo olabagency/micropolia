@@ -4,6 +4,7 @@ import {
   HandHeart,
   House,
   Landmark,
+  Map,
   LogOut,
   Menu,
   ShoppingBag,
@@ -20,7 +21,14 @@ import { Logo } from './Logo';
 import { Button } from './ui';
 
 type NavLabel =
-  'nav.home' | 'nav.place' | 'nav.housing' | 'nav.work' | 'nav.services' | 'nav.shop' | 'nav.menu';
+  | 'nav.home'
+  | 'nav.map'
+  | 'nav.place'
+  | 'nav.housing'
+  | 'nav.work'
+  | 'nav.services'
+  | 'nav.shop'
+  | 'nav.menu';
 type NavItem = { to: string; label: NavLabel; icon: LucideIcon };
 
 // Une entrée s'ajoute seulement quand son écran existe (voir DESIGN.md).
@@ -30,9 +38,10 @@ const WORK: NavItem = { to: '/travail', label: 'nav.work', icon: Briefcase };
 const SERVICES: NavItem = { to: '/services', label: 'nav.services', icon: HandHeart };
 const SHOP: NavItem = { to: '/boutique', label: 'nav.shop', icon: ShoppingBag };
 
+const MAP: NavItem = { to: '/plan', label: 'nav.map', icon: Map };
 const PLACE: NavItem = { to: '/place', label: 'nav.place', icon: Landmark };
 const MENU: NavItem = { to: '/menu', label: 'nav.menu', icon: Menu };
-const SIDEBAR: NavItem[] = [HOME, PLACE, HOUSING, WORK, SERVICES, SHOP, MENU];
+const SIDEBAR: NavItem[] = [HOME, MAP, PLACE, HOUSING, WORK, SERVICES, SHOP, MENU];
 // Sur mobile, la boutique passe par le menu : cinq entrées au plus.
 const BOTTOM_BAR: NavItem[] = [HOME, HOUSING, WORK, SERVICES, MENU];
 

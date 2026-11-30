@@ -9,6 +9,7 @@ import {
   Scale,
   Ship,
   ShoppingBag,
+  Users,
   Vote,
   type LucideIcon,
 } from 'lucide-react';
@@ -18,6 +19,7 @@ export type PlaceKey =
   | 'work'
   | 'services'
   | 'shop'
+  | 'square'
   | 'bank'
   | 'university'
   | 'hospital'
@@ -26,14 +28,17 @@ export type PlaceKey =
   | 'court'
   | 'docks';
 
-type Domain =
+export type Domain =
   'vie' | 'economie' | 'social' | 'politique' | 'justice' | 'pegre' | 'memoire' | 'famille';
+
+/** Emplacement sur le plan : îlot (colonne, rangée) et lot A ou B dans l'îlot. */
+export type Lot = { block: [number, number]; slot: 'A' | 'B' };
 
 export type Place = {
   key: PlaceKey;
-  /** Position sur le plan, en pourcentage de sa largeur et de sa hauteur. */
-  x: number;
-  y: number;
+  lot: Lot;
+  /** Hauteur du bâtiment, en pixels du plan. */
+  height: number;
   icon: LucideIcon;
   domain: Domain;
   /** Écran du lieu ; absent tant qu'il n'est pas construit. */
@@ -41,17 +46,77 @@ export type Place = {
 };
 
 export const PLACES: Place[] = [
-  { key: 'home', x: 17, y: 28, icon: House, domain: 'vie', to: '/logement' },
-  { key: 'work', x: 41, y: 22, icon: Briefcase, domain: 'economie', to: '/travail' },
-  { key: 'services', x: 49, y: 52, icon: HandHeart, domain: 'social', to: '/services' },
-  { key: 'shop', x: 24, y: 70, icon: ShoppingBag, domain: 'economie', to: '/boutique' },
-  { key: 'bank', x: 63, y: 25, icon: Landmark, domain: 'economie' },
-  { key: 'university', x: 83, y: 27, icon: GraduationCap, domain: 'vie' },
-  { key: 'hospital', x: 12, y: 50, icon: Hospital, domain: 'vie' },
-  { key: 'press', x: 68, y: 52, icon: Newspaper, domain: 'social' },
-  { key: 'cityHall', x: 86, y: 52, icon: Vote, domain: 'politique' },
-  { key: 'court', x: 55, y: 74, icon: Scale, domain: 'justice' },
-  { key: 'docks', x: 82, y: 86, icon: Ship, domain: 'pegre' },
+  {
+    key: 'home',
+    lot: { block: [0, 0], slot: 'A' },
+    height: 56,
+    icon: House,
+    domain: 'vie',
+    to: '/logement',
+  },
+  {
+    key: 'work',
+    lot: { block: [1, 0], slot: 'A' },
+    height: 120,
+    icon: Briefcase,
+    domain: 'economie',
+    to: '/travail',
+  },
+  {
+    key: 'bank',
+    lot: { block: [1, 0], slot: 'B' },
+    height: 92,
+    icon: Landmark,
+    domain: 'economie',
+  },
+  {
+    key: 'university',
+    lot: { block: [2, 0], slot: 'A' },
+    height: 72,
+    icon: GraduationCap,
+    domain: 'vie',
+  },
+  { key: 'hospital', lot: { block: [0, 1], slot: 'A' }, height: 84, icon: Hospital, domain: 'vie' },
+  {
+    key: 'square',
+    lot: { block: [1, 1], slot: 'A' },
+    height: 10,
+    icon: Users,
+    domain: 'social',
+    to: '/place',
+  },
+  {
+    key: 'press',
+    lot: { block: [1, 1], slot: 'B' },
+    height: 62,
+    icon: Newspaper,
+    domain: 'social',
+  },
+  {
+    key: 'cityHall',
+    lot: { block: [2, 1], slot: 'A' },
+    height: 104,
+    icon: Vote,
+    domain: 'politique',
+  },
+  {
+    key: 'shop',
+    lot: { block: [0, 2], slot: 'A' },
+    height: 46,
+    icon: ShoppingBag,
+    domain: 'economie',
+    to: '/boutique',
+  },
+  { key: 'court', lot: { block: [1, 2], slot: 'A' }, height: 88, icon: Scale, domain: 'justice' },
+  {
+    key: 'services',
+    lot: { block: [1, 2], slot: 'B' },
+    height: 52,
+    icon: HandHeart,
+    domain: 'social',
+    to: '/services',
+  },
+  { key: 'docks', lot: { block: [2, 2], slot: 'A' }, height: 38, icon: Ship, domain: 'pegre' },
 ];
 
 /** Classes complètes, pour que Tailwind les génère. */

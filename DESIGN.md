@@ -213,9 +213,11 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 
 ### Plan de la cité
 
-- Plan des rues original en SVG sous le Dôme (demandé le 30 novembre 2026), sur l'accueil du joueur connecté uniquement, pas sur la page de présentation. Il remplace la grille « La cité » de la page 2 de la maquette.
-- Ouverts : Chez moi, Quartier des affaires (travail), Place des services, Boutique. Les autres lieux sont marqués « Bientôt ». Aucun compteur de présents tant que la présence n'existe pas.
-- La liste sous le plan porte les noms et la navigation au clavier ; sur mobile, seuls les lieux ouverts sont placés sur le plan. Positions dans `src/features/city/places.ts`.
+- **Ville isométrique en SVG (2,5D), original** (demandé le 1er décembre 2026), à la place du plan à plat : îlots, rues, bâtiments extrudés avec fenêtres, arbres, île entourée d'eau. Une vraie 3D (WebGL) n'est pas faite : elle ajouterait une grosse bibliothèque et gênerait le mobile ; elle reste possible plus tard.
+- **Page « Plan des rues » (`/plan`)** : on déplace le plan comme une carte en ligne. Souris : glisser et molette. Tactile : glisser et pincer. Clavier : flèches, + et −, 0 pour tout voir. Boutons zoom et « Tout voir ». Toucher un lieu le centre et ouvre sa fiche (nom, description, « Entrer »).
+- **Accueil** : un aperçu fixe du même plan, qui laisse défiler la page au doigt, avec un lien « Ouvrir le plan ». Le plan n'apparaît que pour le joueur connecté, pas sur la page de présentation.
+- Ouverts : Chez moi, Quartier des affaires (travail), Place des services, Boutique, Place publique. Les autres lieux sont marqués « Bientôt ».
+- La liste sous le plan porte les noms et la navigation au clavier. Lots, hauteurs et couleurs des lieux : `src/features/city/places.ts` ; géométrie : `iso.ts` ; zoom et déplacement : `viewport.ts`.
 
 ### Mise en page et textes
 

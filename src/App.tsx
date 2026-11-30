@@ -16,6 +16,7 @@ import { HomeLifePage } from './pages/HomeLifePage';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
 import { ModerationPage } from './pages/ModerationPage';
+import { CityPage } from './pages/CityPage';
 import { JobPage } from './pages/JobPage';
 import { PlacePage } from './pages/PlacePage';
 import { ProfileEditorPage } from './pages/ProfileEditorPage';
@@ -55,6 +56,7 @@ export function App() {
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/boutique" element={<ShopPage />} />
               <Route path="/menu" element={<MenuPage />} />
+              <Route path="/plan" element={<CityPage />} />
               <Route path="/place" element={<PlacePage />} />
               <Route path="/metier/:id" element={<JobPage />} />
               <Route path="/profil" element={<ProfileEditorPage />} />
