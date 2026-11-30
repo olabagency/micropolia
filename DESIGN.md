@@ -19,7 +19,7 @@ Document vivant : il garde les décisions et leurs raisons. Le périmètre et l'
 - **Avatar en pied**, en SVG original par couches : morphologie, peau, sous-vêtements (boxer pour un homme, ensemble pour une femme), forme du visage, particularités, nez, bouche, yeux et leur couleur, sourcils, coiffure et couleur, barbe (proposée aux hommes), lunettes, bijoux et fond. Les adultes en sous-vêtements sont la base neutre, sans mise en scène suggestive.
 - Style demandé : personnage illustré à contours et ombres franches, d'après une image de référence fournie par le porteur du projet. Elle n'a pas été décalquée ni ajoutée au dépôt. Il remplace le portrait simple de la page 3 de la maquette.
 - La liste des choix est dans `avatar.ts` et dans `private.avatar_options` ; un test vérifie qu'elles concordent. Dessins : `src/features/character/art/`.
-- **Pas encore de vêtements.** Prévu : une garde-robe en couches (haut, bas, chaussures, accessoires tenus), alimentée par la boutique, avec des poses éventuelles. Pour une qualité d'illustration supérieure, il faudra des calques fournis par un illustrateur, avec les droits d'usage.
+- **Pas encore de vêtements.** Prévu : une garde-robe en couches (haut, bas, chaussures, accessoires tenus), alimentée par le centre commercial, avec des poses éventuelles. Pour une qualité d'illustration supérieure, il faudra des calques fournis par un illustrateur, avec les droits d'usage.
 - **La date du prochain anniversaire n'est pas affichée** (demandé le 30 novembre 2026), contrairement à la page 2 de la maquette, y compris dans les futures échéances.
 - Âge calculé par le serveur à partir de `world_clock_periods`. L'horloge a démarré à l'application de la migration, le 30 novembre 2026.
 - Suppression d'un compte : le personnage est retiré et renommé « Ancien Micropolitain », sans lien ni apparence.
@@ -53,9 +53,9 @@ Document vivant : il garde les décisions et leurs raisons. Le périmètre et l'
 - **Chiffres de départ, à équilibrer.** Ils vivent dans `need_types`, `need_actions` et `need_action_effects`.
 - Les valeurs sont calculées à la lecture ; aucun tick n'est nécessaire pour les besoins. Sous 30, l'accueil avertit le joueur. Ni coma ni mort avant P3.
 - `perform_action` vérifie le propriétaire, le délai, la condition et refuse une action inutile. Les actions courantes ne sont pas journalisées.
-- Manger passe par la boutique : le repas gratuit est retiré. Le logement donnera plus tard des lieux à ces actions.
+- Manger passe par le centre commercial : le repas gratuit est retiré. Le logement donnera plus tard des lieux à ces actions.
 
-### Argent, métiers et boutique (codés en P1, en production)
+### Argent, métiers et centre commercial (codés en P1, en production)
 
 - Montants en centimes entiers, comptabilité en partie double. Un compte d'émission crée la monnaie (départ, salaires), un compte de retrait la détruit (achats). Chaque transaction vaut zéro, ce qu'un déclencheur vérifie. Aucun transfert entre joueurs pour l'instant.
 - Un nouveau personnage reçoit **50 €** (`economy.starting_money_cents`). Les personnages existants les reçoivent à la migration.
@@ -80,7 +80,7 @@ Document vivant : il garde les décisions et leurs raisons. Le périmètre et l'
 | Café | 3 € | énergie +12 | 20 |
 | Roman | 12 € | moral +25 | 5 |
 
-- **Équilibre non réglé :** les salaires créent de la monnaie chaque jour, y compris pour les absents, alors que seule la boutique en retire. Le loyer, prévu en P1, est nécessaire.
+- **Équilibre non réglé :** les salaires créent de la monnaie chaque jour, y compris pour les absents, alors que seul le centre commercial en retire. Le loyer, prévu en P1, est nécessaire.
 - **À faire avant d'ouvrir à d'autres joueurs :** les services montrent le nom et le visage du vendeur, et les ventes le nom du client. Il manque le filtre des insultes, le signalement et le blocage. La détection des comptes multiples qui s'achètent entre eux reste aussi à construire.
 - Les chiffres vivent dans `jobs`, `job_effects`, `items` et `item_effects`.
 - `available_services`, `my_sales`, `incoming_requests` et `my_service_requests` sont les seules fonctions qui montrent un autre personnage.
@@ -216,13 +216,14 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 - **Ville isométrique en SVG (2,5D), original** (demandé le 1er décembre 2026), à la place du plan à plat : îlots, rues, bâtiments extrudés avec fenêtres, arbres, île entourée d'eau. Une vraie 3D (WebGL) n'est pas faite : elle ajouterait une grosse bibliothèque et gênerait le mobile ; elle reste possible plus tard.
 - **Page « Plan des rues » (`/plan`)** : on déplace le plan comme une carte en ligne. Souris : glisser et molette. Tactile : glisser et pincer. Clavier : flèches, + et −, 0 pour tout voir. Boutons zoom et « Tout voir ». Toucher un lieu le centre et ouvre sa fiche (nom, description, « Entrer »).
 - **Accueil** : un aperçu fixe du même plan, qui laisse défiler la page au doigt, avec un lien « Ouvrir le plan ». Le plan n'apparaît que pour le joueur connecté, pas sur la page de présentation.
-- Ouverts : Chez moi, Quartier des affaires (travail), Place des services, Boutique, Place publique. Les autres lieux sont marqués « Bientôt ».
+- Ouverts : Chez moi, Quartier des affaires (travail), Place des services, Centre commercial (ex-Boutique, `/centre-commercial`), Place publique. Les autres lieux sont marqués « Bientôt ».
 - La liste sous le plan porte les noms et la navigation au clavier. Lots, hauteurs et couleurs des lieux : `src/features/city/places.ts` ; géométrie : `iso.ts` ; zoom et déplacement : `viewport.ts`.
 
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.
-- Ordre final de la barre latérale : Accueil, Mon perso, Chez moi, Travail & études, Banque, Famille & lignée, Mémoire héritée ; puis Place publique, Messagerie, Presse, Mairie & lois, Justice, Les Docks. Sur mobile : Accueil, Perso, Place, Menu, puis Messages en P4. **Une entrée n'apparaît que lorsque son écran existe.**
+- Ordre final de la barre latérale : Accueil, Mon perso, Chez moi, Travail & études, Banque, Famille & lignée, Mémoire héritée ; puis Place publique, Messagerie, Presse, Mairie & lois, Justice, Les Docks. Sur mobile : Accueil, Perso, Place, Menu, puis Messages en P4.
+- **Navigation actuelle (1er décembre 2026, demandée par le porteur) :** la barre latérale ne garde que Accueil, Plan de la cité, Place publique, Chez moi et Travail (la barre du bas, les mêmes). Services et Centre commercial s'ouvrent depuis le plan. Le « Menu » disparaît : un bouton « Paramètres » en haut à droite ouvre une page unique, sans menu latéral (profil, modération, joueurs bloqués, thème, compte). **Une entrée n'apparaît que lorsque son écran existe.**
 - Boutons et liens de navigation : au moins 44 px de haut. Cartes très arrondies, ombres douces, icônes au trait.
 - Polices sous licence OFL, hébergées avec l'app : **Plus Jakarta Sans** pour l'interface et **Bricolage Grotesque** pour les titres. **Fraunces** servira pour la presse et les chroniques. Le PDF ne contient pas le nom des polices : elles ont été choisies à l'œil, et celle des titres reste à confirmer.
 - Vocabulaire : Dôme, Micropolitains, €, crédits, « Nouveau venu ». Avant P7, les € du jeu devront se distinguer clairement des vrais prix.

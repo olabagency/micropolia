@@ -1,17 +1,15 @@
 import {
   BedDouble,
   Briefcase,
-  HandHeart,
   House,
   Landmark,
-  Map,
   LogOut,
-  Menu,
-  ShoppingBag,
+  Map,
+  Settings,
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { useSignOut } from '../features/auth/useSignOut';
 import { useMyCharacters } from '../features/character/queries';
 import { useIncomingRequests } from '../features/economy/queries';
@@ -20,30 +18,19 @@ import { ThemePicker } from '../features/theme/ThemePicker';
 import { Logo } from './Logo';
 import { Button } from './ui';
 
-type NavLabel =
-  | 'nav.home'
-  | 'nav.map'
-  | 'nav.place'
-  | 'nav.housing'
-  | 'nav.work'
-  | 'nav.services'
-  | 'nav.shop'
-  | 'nav.menu';
+type NavLabel = 'nav.home' | 'nav.map' | 'nav.place' | 'nav.housing' | 'nav.work';
 type NavItem = { to: string; label: NavLabel; icon: LucideIcon };
 
 // Une entrée s'ajoute seulement quand son écran existe (voir DESIGN.md).
 const HOME: NavItem = { to: '/', label: 'nav.home', icon: House };
 const HOUSING: NavItem = { to: '/logement', label: 'nav.housing', icon: BedDouble };
 const WORK: NavItem = { to: '/travail', label: 'nav.work', icon: Briefcase };
-const SERVICES: NavItem = { to: '/services', label: 'nav.services', icon: HandHeart };
-const SHOP: NavItem = { to: '/boutique', label: 'nav.shop', icon: ShoppingBag };
 
 const MAP: NavItem = { to: '/plan', label: 'nav.map', icon: Map };
 const PLACE: NavItem = { to: '/place', label: 'nav.place', icon: Landmark };
-const MENU: NavItem = { to: '/menu', label: 'nav.menu', icon: Menu };
-const SIDEBAR: NavItem[] = [HOME, MAP, PLACE, HOUSING, WORK, SERVICES, SHOP, MENU];
-// Sur mobile, la boutique passe par le menu : cinq entrées au plus.
-const BOTTOM_BAR: NavItem[] = [HOME, HOUSING, WORK, SERVICES, MENU];
+// Services et Centre commercial s'ouvrent depuis le plan de la cité ; les réglages, depuis « Paramètres ».
+const SIDEBAR: NavItem[] = [HOME, MAP, PLACE, HOUSING, WORK];
+const BOTTOM_BAR: NavItem[] = SIDEBAR;
 
 export function AppShell() {
   const { t } = useTranslation();
@@ -86,8 +73,17 @@ export function AppShell() {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="mb-6 lg:hidden">
-          <Logo />
+        <header className="mb-5 flex items-center justify-between gap-3">
+          <div className="lg:hidden">
+            <Logo />
+          </div>
+          <Link
+            to="/parametres"
+            className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 font-semibold shadow-card"
+          >
+            <Settings aria-hidden size={18} />
+            {t('nav.settings')}
+          </Link>
         </header>
         <main>
           <Outlet />

@@ -1,13 +1,15 @@
-import { Landmark, LogOut, Map, ShieldCheck, ShoppingBag, UserRound } from 'lucide-react';
+import { ArrowLeft, LogOut, ShieldCheck, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { Logo } from '../components/Logo';
 import { Button, buttonStyles, Card } from '../components/ui';
 import { useSession } from '../features/auth/session';
 import { useSignOut } from '../features/auth/useSignOut';
 import { useBlocks, useIsModerator, useModerationCommand } from '../features/moderation/queries';
 import { ThemePicker } from '../features/theme/ThemePicker';
 
-export function MenuPage() {
+/** Paramètres : une page unique, sans menu latéral, ouverte depuis le haut à droite. */
+export function SettingsPage() {
   const { t } = useTranslation();
   const session = useSession();
   const signOut = useSignOut();
@@ -15,21 +17,19 @@ export function MenuPage() {
   const blocks = useBlocks();
   const moderation = useModerationCommand();
   return (
-    <div className="grid max-w-xl gap-6">
+    <div className="mx-auto grid max-w-xl gap-6 p-4 pb-12 lg:py-8">
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <Logo />
+        <Link
+          to="/"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 font-semibold shadow-card"
+        >
+          <ArrowLeft aria-hidden size={18} />
+          {t('menu.back')}
+        </Link>
+      </header>
       <h1 className="text-3xl">{t('menu.title')}</h1>
-      <Link to="/boutique" className={buttonStyles.primary}>
-        <ShoppingBag aria-hidden size={18} />
-        {t('nav.shop')}
-      </Link>
-      <Link to="/plan" className={buttonStyles.primary}>
-        <Map aria-hidden size={18} />
-        {t('nav.map')}
-      </Link>
-      <Link to="/place" className={buttonStyles.secondary}>
-        <Landmark aria-hidden size={18} />
-        {t('nav.place')}
-      </Link>
-      <Link to="/profil" className={buttonStyles.secondary}>
+      <Link to="/profil" className={buttonStyles.primary}>
         <UserRound aria-hidden size={18} />
         {t('profile.mine')}
       </Link>

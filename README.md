@@ -91,7 +91,7 @@ PGlite ne reproduit pas tout Supabase. Auth, les Edge Functions et les règles R
 - Accueil avec le personnage et son âge.
 - Besoins vitaux (énergie, satiété, hygiène, moral, santé) qui baissent avec le temps, et quatre actions : sieste, repas, douche, promenade. La promenade demande assez d'énergie.
 - Mode local jouable : `npm run dev:local`.
-- Argent, trois métiers avec salaire à minuit et services vendus entre citoyens, boutique et sac. Date de la cité affichée, année fixée à 2150.
+- Argent, trois métiers avec salaire à minuit et services vendus entre citoyens, centre commercial et sac. Date de la cité affichée, année fixée à 2150.
 - Logements à louer, loyer à minuit, impayés et expulsion. La migration `…_logement.sql` est appliquée en production.
 - Plan des rues de la cité sur l'accueil du joueur connecté.
 - Modération de base : filtre des noms, blocage, signalement et file des modérateurs. La migration `…_moderation.sql` est appliquée en production.

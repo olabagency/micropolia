@@ -8,7 +8,7 @@ it('nomme et décrit chaque lieu, et n’ouvre que des écrans existants', () =>
   expect(keys).toEqual(Object.keys(fr.city.places).sort());
   expect(keys).toEqual(Object.keys(fr.city.descriptions).sort());
   expect(PLACES.flatMap((p) => p.to ?? []).sort()).toEqual(
-    ['/boutique', '/logement', '/place', '/services', '/travail'].sort(),
+    ['/centre-commercial', '/logement', '/place', '/services', '/travail'].sort(),
   );
 });
 

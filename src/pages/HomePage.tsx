@@ -85,7 +85,7 @@ function HomeWallet({ characterId }: { characterId: string }) {
   const economy = useEconomy(characterId);
   if (!economy.data) return null;
   return (
-    <Link to="/boutique" className="rounded-full">
+    <Link to="/centre-commercial" className="rounded-full">
       <WalletPill cents={economy.data.balance_cents} />
     </Link>
   );

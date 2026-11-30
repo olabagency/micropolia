@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link, Route, Routes } from 'react-router';
+import { Link, Navigate, Route, Routes } from 'react-router';
 import { AppShell } from './components/AppShell';
 import { CenteredPage } from './components/CenteredPage';
 import { buttonStyles } from './components/ui';
@@ -14,7 +14,6 @@ import { CharacterGate } from './features/character/CharacterGate';
 import { supabase } from './lib/supabase';
 import { HomeLifePage } from './pages/HomeLifePage';
 import { HomePage } from './pages/HomePage';
-import { MenuPage } from './pages/MenuPage';
 import { ModerationPage } from './pages/ModerationPage';
 import { CityPage } from './pages/CityPage';
 import { JobPage } from './pages/JobPage';
@@ -22,6 +21,7 @@ import { PlacePage } from './pages/PlacePage';
 import { ProfileEditorPage } from './pages/ProfileEditorPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ServicesPage } from './pages/ServicesPage';
+import { SettingsPage } from './pages/SettingsPage';
 import { ShopPage } from './pages/ShopPage';
 import { WorkPage } from './pages/WorkPage';
 
@@ -54,8 +54,8 @@ export function App() {
               <Route path="/logement" element={<HomeLifePage />} />
               <Route path="/travail" element={<WorkPage />} />
               <Route path="/services" element={<ServicesPage />} />
-              <Route path="/boutique" element={<ShopPage />} />
-              <Route path="/menu" element={<MenuPage />} />
+              <Route path="/centre-commercial" element={<ShopPage />} />
+              <Route path="/boutique" element={<Navigate to="/centre-commercial" replace />} />
               <Route path="/plan" element={<CityPage />} />
               <Route path="/place" element={<PlacePage />} />
               <Route path="/metier/:id" element={<JobPage />} />
@@ -63,6 +63,9 @@ export function App() {
               <Route path="/profil/:id" element={<ProfilePage />} />
               <Route path="/moderation" element={<ModerationPage />} />
             </Route>
+            {/* Une page unique, sans menu latéral. */}
+            <Route path="/parametres" element={<SettingsPage />} />
+            <Route path="/menu" element={<Navigate to="/parametres" replace />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

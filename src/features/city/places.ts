@@ -105,7 +105,7 @@ export const PLACES: Place[] = [
     height: 46,
     icon: ShoppingBag,
     domain: 'economie',
-    to: '/boutique',
+    to: '/centre-commercial',
   },
   { key: 'court', lot: { block: [1, 2], slot: 'A' }, height: 88, icon: Scale, domain: 'justice' },
   {
