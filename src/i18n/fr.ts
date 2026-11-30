@@ -16,6 +16,9 @@ export const fr = {
     map: 'Plan de la cité',
     place: 'Place publique',
     settings: 'Paramètres',
+    topLabel: 'Menu horizontal',
+    messages: 'Messages',
+    journal: 'Journal de bord',
   },
   theme: { label: 'Thème', system: 'Système', light: 'Clair', dark: 'Sombre' },
   config: {
@@ -608,6 +611,17 @@ export const fr = {
       too_many_reports: 'Tu as atteint la limite de signalements pour aujourd’hui.',
       own_comment: 'Un autre modérateur doit traiter ton propre commentaire.',
       unknown: 'L’action a échoué. Réessaie dans un instant.',
+    },
+  },
+  soon: {
+    badge: 'Bientôt',
+    messages: {
+      title: 'Messages',
+      body: 'Ta boîte aux lettres : tu écriras à un autre citoyen, qui répondra quand il voudra. Ce n’est pas un chat : pas de discussion en direct, ni d’indicateur de saisie.',
+    },
+    journal: {
+      title: 'Journal de bord',
+      body: 'Ton histoire en bref : tes premiers pas, tes gains, tes rencontres et les grands événements de ta vie.',
     },
   },
   menu: { title: 'Paramètres', account: 'Compte', back: 'Retour à la cité' },
