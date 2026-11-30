@@ -1,0 +1,32 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Seuls les réglages déclarés ici sont envoyés au projet de développement
+  // (`npm run dev-project -- config`). Les autres ne sont pas modifiés.
+  "project_id": "micropolia",
+
+  "api": {
+    // Le schéma `private` ne doit jamais apparaître ici.
+    "schemas": ["public", "graphql_public"],
+  },
+
+  "db": {
+    "migrations": { "enabled": true },
+    "seed": { "enabled": true, "sql_paths": ["./seed.sql"] },
+  },
+
+  "auth": {
+    "site_url": "http://localhost:5173",
+    "additional_redirect_urls": ["http://localhost:5173/auth/confirmation"],
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 10,
+    "email": {
+      // L'e-mail doit être vérifié avant la première connexion.
+      "enable_confirmations": true,
+    },
+  },
+
+  "functions": {
+    // Fonction de test publique : ni donnée, ni secret.
+    "health": { "verify_jwt": false },
+  },
+}

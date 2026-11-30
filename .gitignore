@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
+
+# Secrets et réglages locaux
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/

@@ -1,0 +1,100 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/bricolage-grotesque';
+@import './tokens.css';
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-title: 'Bricolage Grotesque Variable', 'Plus Jakarta Sans Variable', sans-serif;
+
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-field: var(--field);
+  --color-line: var(--line);
+  --color-field-line: var(--field-line);
+  --color-heading: var(--heading);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+
+  --color-economie: var(--economie-strong);
+  --color-economie-tint: var(--economie-tint);
+  --color-economie-text: var(--economie-text);
+  --color-vie: var(--vie-strong);
+  --color-vie-tint: var(--vie-tint);
+  --color-vie-text: var(--vie-text);
+  --color-famille: var(--famille-strong);
+  --color-famille-tint: var(--famille-tint);
+  --color-famille-text: var(--famille-text);
+  --color-memoire: var(--memoire-strong);
+  --color-memoire-tint: var(--memoire-tint);
+  --color-memoire-text: var(--memoire-text);
+  --color-social: var(--social-strong);
+  --color-social-tint: var(--social-tint);
+  --color-social-text: var(--social-text);
+  --color-politique: var(--politique-strong);
+  --color-politique-tint: var(--politique-tint);
+  --color-politique-text: var(--politique-text);
+  --color-justice: var(--justice-strong);
+  --color-justice-tint: var(--justice-tint);
+  --color-justice-text: var(--justice-text);
+  --color-pegre: var(--pegre-strong);
+  --color-pegre-tint: var(--pegre-tint);
+  --color-pegre-text: var(--pegre-text);
+
+  --radius-card: 24px;
+  --radius-control: 14px;
+  --shadow-card: var(--shadow);
+}
+
+@utility bg-brand {
+  background-image: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+}
+
+@utility text-logo {
+  color: transparent;
+  background-image: linear-gradient(90deg, var(--logo-from), var(--logo-to));
+  background-clip: text;
+}
+
+@layer base {
+  body {
+    min-height: 100dvh;
+    color: var(--ink);
+    background:
+      radial-gradient(60rem 40rem at 0% 0%, var(--page-glow-1), transparent 70%),
+      radial-gradient(60rem 40rem at 100% 0%, var(--page-glow-2), transparent 70%), var(--page);
+    background-repeat: no-repeat;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    color: var(--heading);
+    font-family: var(--font-title);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,90 @@
+/* Couleurs relevées sur la maquette. Voir DESIGN.md.
+   strong = fond sous un texte blanc ; tint = fond clair ; text = texte sur tint ou sur carte.
+   Contrastes contrôlés par tests/unit/contrast.test.ts. */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --page: #f3f4fe;
+  --page-glow-1: #dcd4fe;
+  --page-glow-2: #d2e3ff;
+  --card: #fcfcfe;
+  --field: #ffffff;
+  --line: #e4e2f3;
+  --field-line: #8581a6;
+  --heading: #120e39;
+  --ink: #1a183e;
+  --muted: #575475;
+  --link: #4338ca;
+  --danger: #b42318;
+  --danger-tint: #fee9e7;
+  --shadow: 0 12px 32px rgb(67 56 202 / 10%);
+
+  --brand-from: #7146fd;
+  --brand-to: #2166f6;
+  --logo-from: #7146fd;
+  --logo-to: #2166f6;
+
+  --economie-strong: #047857;
+  --economie-tint: #e2f8ee;
+  --economie-text: #047857;
+  --vie-strong: #0e7490;
+  --vie-tint: #dff4f8;
+  --vie-text: #0e7490;
+  --famille-strong: #be185d;
+  --famille-tint: #fce6f1;
+  --famille-text: #be185d;
+  --memoire-strong: #4338ca;
+  --memoire-tint: #e8e6fe;
+  --memoire-text: #4338ca;
+  --social-strong: #b45309;
+  --social-tint: #fdf2d4;
+  --social-text: #92400e;
+  --politique-strong: #6d28d9;
+  --politique-tint: #eee6fe;
+  --politique-text: #6d28d9;
+  --justice-strong: #1d4ed8;
+  --justice-tint: #e2ebfd;
+  --justice-text: #1d4ed8;
+  --pegre-strong: #c2410c;
+  --pegre-tint: #feedde;
+  --pegre-text: #9a3412;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --page: #0f0d26;
+  --page-glow-1: #2a1f5c;
+  --page-glow-2: #14294f;
+  --card: #1a183e;
+  --field: #131130;
+  --line: #34315f;
+  --field-line: #8884b5;
+  --heading: #f7f6ff;
+  --ink: #e9e7fb;
+  --muted: #b5b1d6;
+  --link: #b3acff;
+  --danger: #ffb4ab;
+  --danger-tint: #4a1a1c;
+  --shadow: 0 12px 32px rgb(0 0 0 / 35%);
+  --logo-from: #b3acff;
+  --logo-to: #8fb8ff;
+
+  --economie-tint: #0c3b31;
+  --economie-text: #6ee7b7;
+  --vie-tint: #0d3a4a;
+  --vie-text: #7dd8ec;
+  --famille-tint: #4c1433;
+  --famille-text: #f9a8d4;
+  --memoire-tint: #2d2870;
+  --memoire-text: #c7d2fe;
+  --social-tint: #452a0a;
+  --social-text: #fcd34d;
+  --politique-tint: #3b1d73;
+  --politique-text: #d8c7fe;
+  --justice-tint: #183269;
+  --justice-text: #b4d0fe;
+  --pegre-tint: #4a210e;
+  --pegre-text: #fdba8c;
+}
