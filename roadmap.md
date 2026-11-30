@@ -62,7 +62,7 @@ Principes qui guident chaque décision (valables à toutes les phases) :
 - [x] Les migrations et le seed créent la base depuis zéro sur PGlite et sont appliqués au projet Supabase, et une Edge Function de test est déployée, le tout sans Docker.
 - [x] Un utilisateur peut s'inscrire (18+), vérifier son e-mail, se connecter/déconnecter.
 - [x] RLS active partout ; aucune table en accès libre en écriture.
-- [ ] CI verte sans conteneur (lint + build + migrations et tests SQL/RLS sur PGlite).
+- [x] CI verte sans conteneur (lint + build + migrations et tests SQL/RLS sur PGlite).
 - [x] Thème clair/sombre fonctionnel sur mobile et desktop.
 
 ---
