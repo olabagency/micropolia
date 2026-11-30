@@ -183,6 +183,6 @@ describe('seed', () => {
     const before = (await count()).rows[0]!.n;
     await applySeed(db);
     expect((await count()).rows[0]!.n).toBe(before);
-    expect(before).toBe(3);
+    expect(before).toBe(5);
   });
 });

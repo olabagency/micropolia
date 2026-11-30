@@ -1,17 +1,79 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router';
+import { Card } from '../components/ui';
+import { AvatarImage } from '../features/character/AvatarImage';
+import { parseAvatar } from '../features/character/avatar';
+import { useMyCharacters } from '../features/character/queries';
+import { CityMap } from '../features/city/CityMap';
+import { NeedsPanel } from '../features/needs/NeedsPanel';
+import { WalletPill } from '../features/economy/EconomyPage';
+import { useEconomy } from '../features/economy/queries';
+import { formatCityDate } from '../lib/cityDate';
+import { useNow } from '../lib/useNow';
 
 export function HomePage() {
   const { t } = useTranslation();
+  const characters = useMyCharacters();
+  const character = characters.data?.[0];
+  const now = useNow();
+  const birthday = character?.next_birthday_at;
+
+  // Quand le personnage prend un an, on redemande son âge au serveur.
+  const refetch = characters.refetch;
+  const due = birthday !== undefined && Date.parse(birthday) <= now;
+  useEffect(() => {
+    if (due) void refetch();
+  }, [due, refetch]);
+
+  if (!character) return null; // CharacterGate garantit qu'il existe.
+  const avatar = parseAvatar(character.avatar);
   return (
     <div className="grid gap-6">
-      <header>
-        <h1 className="text-3xl">{t('home.title')}</h1>
-        <p className="mt-1 text-muted">{t('home.subtitle')}</p>
+      <header className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-3xl break-words">
+            {t('home.greeting', { name: character.first_name })}
+          </h1>
+          <p className="mt-1 text-muted">{t('home.age', { age: character.age })}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <p className="inline-flex min-h-11 items-center rounded-full bg-card px-4 text-sm font-semibold shadow-card">
+            {formatCityDate(new Date(now))}
+          </p>
+          <HomeWallet characterId={character.id} />
+        </div>
       </header>
-      <section className="rounded-card bg-brand p-6 text-white shadow-card sm:p-8">
-        <h2 className="text-2xl text-white">{t('home.cardTitle')}</h2>
-        <p className="mt-2 max-w-prose">{t('home.cardBody')}</p>
-      </section>
+      <CityMap />
+      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
+        {/* Sur mobile, les besoins passent avant le portrait. */}
+        <div className="order-2 md:order-1">
+          <Card>
+            <div className="grid justify-items-center gap-3 text-center">
+              <AvatarImage avatar={avatar} className="aspect-[4/11] w-40 rounded-card" />
+              <p className="font-title text-xl font-extrabold break-words text-heading">
+                {character.first_name} {character.last_name}
+              </p>
+              <p className="rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white">
+                {t(`character.level.${avatar.body}`)}
+              </p>
+            </div>
+          </Card>
+        </div>
+        <div className="order-1 md:order-2">
+          <NeedsPanel characterId={character.id} />
+        </div>
+      </div>
     </div>
+  );
+}
+
+function HomeWallet({ characterId }: { characterId: string }) {
+  const economy = useEconomy(characterId);
+  if (!economy.data) return null;
+  return (
+    <Link to="/boutique" className="rounded-full">
+      <WalletPill cents={economy.data.balance_cents} />
+    </Link>
   );
 }

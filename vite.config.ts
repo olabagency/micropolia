@@ -13,6 +13,8 @@ export default defineConfig(({ mode }) => {
   }
   return {
     plugins: [react(), tailwindcss()],
+    // PGlite (mode local) charge lui-même ses fichiers WebAssembly.
+    optimizeDeps: { exclude: ['@electric-sql/pglite'] },
     // Port fixe : il fait partie des adresses de retour autorisées par Supabase Auth.
     server: { port: 5173, strictPort: true },
     test: { include: ['tests/**/*.test.ts'] },

@@ -18,24 +18,40 @@ export function Card({ children }: { children: ReactNode }) {
   return <section className="rounded-card bg-card p-6 shadow-card sm:p-8">{children}</section>;
 }
 
-type FieldProps = Omit<ComponentProps<'input'>, 'id'> & { label: string; hint?: string };
+type FieldProps = Omit<ComponentProps<'input'>, 'id'> & {
+  label: string;
+  hint?: string;
+  error?: string;
+  /** Bouton placé au bout du champ. */
+  action?: ReactNode;
+};
 
-export function Field({ label, hint, ...props }: FieldProps) {
+export function Field({ label, hint, error, action, ...props }: FieldProps) {
   const id = useId();
+  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   return (
     <div className="grid gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
       </label>
-      <input
-        id={id}
-        aria-describedby={hint ? `${id}-hint` : undefined}
-        className="min-h-11 w-full rounded-control border border-field-line bg-field px-4 text-base text-ink"
-        {...props}
-      />
+      <div className="flex gap-2">
+        <input
+          id={id}
+          aria-describedby={describedBy || undefined}
+          aria-invalid={error ? true : undefined}
+          className="min-h-11 w-full min-w-0 rounded-control border border-field-line bg-field px-4 text-base text-ink aria-invalid:border-danger"
+          {...props}
+        />
+        {action}
+      </div>
       {hint && (
         <p id={`${id}-hint`} className="text-sm text-muted">
           {hint}
+        </p>
+      )}
+      {error && (
+        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
+          {error}
         </p>
       )}
     </div>

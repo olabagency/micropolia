@@ -4,32 +4,9 @@ import { PGlite, type Transaction } from '@electric-sql/pglite';
 
 const supabaseDir = resolve(import.meta.dirname, '../../supabase');
 
-/**
- * Imite le strict nécessaire de Supabase. Les droits par défaut sont
- * volontairement larges : la migration doit les retirer elle-même.
- */
-const SUPABASE_STUB = `
-  create role anon nologin;
-  create role authenticated nologin;
-  create role service_role nologin bypassrls;
-  create schema auth;
-  create table auth.users (
-    id uuid primary key default gen_random_uuid(),
-    email text,
-    raw_user_meta_data jsonb
-  );
-  create function auth.uid() returns uuid language sql stable as
-    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-  grant usage on schema auth, public to anon, authenticated, service_role;
-  grant execute on function auth.uid() to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
-  alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
-  alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
-`;
-
 export async function createDatabase(): Promise<PGlite> {
   const db = await PGlite.create();
-  await db.exec(SUPABASE_STUB);
+  await db.exec(readFileSync(resolve(supabaseDir, 'local/stub.sql'), 'utf8'));
   const migrations = readdirSync(resolve(supabaseDir, 'migrations'))
     .filter((file) => file.endsWith('.sql'))
     .sort();

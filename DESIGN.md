@@ -2,17 +2,103 @@
 
 Document vivant : il garde les décisions et leurs raisons. Le périmètre et l'ordre des phases sont dans [roadmap.md](roadmap.md). **Statut :** « en place » = codé ; « prévu » = décidé, à construire dans la phase indiquée.
 
-## 1. Temps et vie (prévu, P1 et P2)
+## Positionnement
+
+**Ordre des phases (30 novembre 2026) :** « Fortune & entreprises » devient P2 et « Mort & héritage » P3.
+
+**Le but du jeu est de devenir riche et influent** (précisé le 30 novembre 2026). Le site et les écrans mettent en avant l'argent, les affaires, la réputation et le pouvoir. La mort et la Mémoire héritée restent prévues, mais ne servent pas d'argument de présentation.
+
+## 1. Temps et vie (horloge et âge codés, le reste prévu en P1 et P3)
+
+**Personnage (codé en P1, en production) :**
+
+- Création par la fonction `create_character` uniquement. Elle verrouille le compte, limite à 3 personnages actifs (`character.max_per_account`) et vérifie nom et apparence.
+- Nom : prénom et nom de 2 à 24 lettres latines, avec espaces, traits d'union ou apostrophes. Le couple est unique, sans tenir compte des majuscules, accents et séparateurs. Quelques mots d'équipe sont réservés (`private.reserved_name_terms`). **Il n'y a pas encore de filtre des insultes** : à ajouter avec la modération de P1, avant que les noms soient visibles par d'autres.
+- Nom et apparence ne sont pas modifiables pour l'instant. L'éditeur de profil de P1 permettra de changer l'apparence.
+- **Sexe au choix à l'identité : Homme ou Femme** (demandé le 30 novembre 2026). Il fixe la silhouette et les titres (« Nouveau venu », « Nouvelle venue »). Il est enregistré dans `avatar.body`.
+- **Avatar en pied**, en SVG original par couches : morphologie, peau, sous-vêtements (boxer pour un homme, ensemble pour une femme), forme du visage, particularités, nez, bouche, yeux et leur couleur, sourcils, coiffure et couleur, barbe (proposée aux hommes), lunettes, bijoux et fond. Les adultes en sous-vêtements sont la base neutre, sans mise en scène suggestive.
+- Style demandé : personnage illustré à contours et ombres franches, d'après une image de référence fournie par le porteur du projet. Elle n'a pas été décalquée ni ajoutée au dépôt. Il remplace le portrait simple de la page 3 de la maquette.
+- La liste des choix est dans `avatar.ts` et dans `private.avatar_options` ; un test vérifie qu'elles concordent. Dessins : `src/features/character/art/`.
+- **Pas encore de vêtements.** Prévu : une garde-robe en couches (haut, bas, chaussures, accessoires tenus), alimentée par la boutique, avec des poses éventuelles. Pour une qualité d'illustration supérieure, il faudra des calques fournis par un illustrateur, avec les droits d'usage.
+- **La date du prochain anniversaire n'est pas affichée** (demandé le 30 novembre 2026), contrairement à la page 2 de la maquette, y compris dans les futures échéances.
+- Âge calculé par le serveur à partir de `world_clock_periods`. L'horloge a démarré à l'application de la migration, le 30 novembre 2026.
+- Suppression d'un compte : le personnage est retiré et renommé « Ancien Micropolitain », sans lien ni apparence.
+- La création n'enregistre qu'une ligne d'audit. `world_events` viendra avec les premiers faits de jeu.
+- L'interface ne propose pour l'instant qu'un personnage.
 
 - **3 jours réels = 1 an.** Un personnage commence à 18 ans. Ces valeurs sont déjà dans `game_config`.
-- Affichage : « An 2150 · 09:40 ». L'année avance tous les 3 jours réels, l'heure suit l'heure réelle et les échéances sont relatives (« dans 2 h »). Paies, loyers et mensualités sont quotidiens, avec des montants à équilibrer.
+- **L'année de la cité reste fixée à 2150** (demandé le 30 novembre 2026). La date affichée suit le jour et l'heure réels (« lun. 30 novembre 2150 · 18:30 »). Seuls les personnages vieillissent : `game_year()` est un compteur interne qui sert à calculer leur âge, jamais affiché. Les échéances sont relatives (« dans 2 h »). Paies, loyers et mensualités suivent des durées réelles, avec des montants à équilibrer.
 - L'horloge est découpée en périodes : changer de rythme ne vieillit jamais un personnage rétroactivement.
 - Mort naturelle : tirage à chaque anniversaire à partir de 65 ans (141 jours réels). Le risque est de 2 %, puis multiplié par 1,12 chaque année. L'âge médian de mort naturelle est de 79 ans (environ 6 mois réels), avec un maximum de 100 ans (246 jours).
-- Besoins : énergie, satiété, hygiène et moral, plus la santé de la maquette (à ajouter à la roadmap au début de P1). Ils sont calculés à la demande ; le tick ne traite que les échéances.
+- Besoins : énergie, satiété, hygiène et moral, plus la santé de la maquette (ajoutée à la roadmap). Ils sont calculés à la demande ; le tick ne traite que les échéances.
 - Le personnage vieillit pendant l'absence du joueur, mais l'absence seule ne cause ni coma ni mort par négligence.
-- P1 : les PNJ suivent des règles simples, sans IA. P2 : un nouveau personnage reçoit un petit héritage d'un PNJ, et des PNJ d'âges variés meurent régulièrement.
+- P1 : les PNJ suivent des règles simples, sans IA. P3 : un nouveau personnage reçoit un petit héritage d'un PNJ, et des PNJ d'âges variés meurent régulièrement.
 
-## 2. Mémoire héritée (prévu, P2 et P3)
+### Besoins vitaux (codés en P1, en production)
+
+| Besoin | Départ | Baisse par heure réelle |
+|---|---|---|
+| Énergie | 80 | 3 |
+| Satiété | 70 | 4 |
+| Hygiène | 85 | 2 |
+| Moral | 70 | 1 |
+| Santé | 100 | 0 pour l'instant |
+
+| Action | Effet | Délai | Condition |
+|---|---|---|---|
+| Faire une sieste | énergie +35 | 1 h | |
+| Se doucher | hygiène +50 | 2 h | |
+| Se promener | moral +15, énergie −10 | 1 h | énergie ≥ 20 |
+
+- **Chiffres de départ, à équilibrer.** Ils vivent dans `need_types`, `need_actions` et `need_action_effects`.
+- Les valeurs sont calculées à la lecture ; aucun tick n'est nécessaire pour les besoins. Sous 30, l'accueil avertit le joueur. Ni coma ni mort avant P3.
+- `perform_action` vérifie le propriétaire, le délai, la condition et refuse une action inutile. Les actions courantes ne sont pas journalisées.
+- Manger passe par la boutique : le repas gratuit est retiré. Le logement donnera plus tard des lieux à ces actions.
+
+### Argent, métiers et boutique (codés en P1, en production)
+
+- Montants en centimes entiers, comptabilité en partie double. Un compte d'émission crée la monnaie (départ, salaires), un compte de retrait la détruit (achats). Chaque transaction vaut zéro, ce qu'un déclencheur vérifie. Aucun transfert entre joueurs pour l'instant.
+- Un nouveau personnage reçoit **50 €** (`economy.starting_money_cents`). Les personnages existants les reçoivent à la migration.
+- **Règle demandée le 30 novembre 2026 :** chaque métier rapporte en vendant un service aux **autres citoyens**, jamais en travaillant seul, et verse un **salaire automatique chaque jour à minuit**.
+- **Salaire :** à minuit, heure de Paris, pour tout personnage qui a un métier, connecté ou non. Le jour de l'embauche, le premier versement a lieu au minuit suivant. `private.pay_daily_salaries()` ne paie jamais deux fois et rattrape au plus 7 jours après une panne. En ligne, `pg_cron` l'appelle chaque heure ; la tâche est programmée, **son premier versement reste à vérifier**.
+- **Services :** le vendeur propose son service pendant 8 h. Un client envoie une **demande**, valable 24 h, que le vendeur accepte ou refuse ; il peut le faire après la fin de son offre. L'argent ne change de main qu'à l'acceptation. Le client peut annuler. Une seule demande en attente par type de service. Aucune vente entre personnages d'un même compte.
+- **Signal :** « Travail » clignote lentement et affiche le nombre de demandes en attente. Sans animation (réglage du système), un contour et le nombre restent visibles. La liste est relue toutes les 15 s.
+- **Prix fixes** pour l'instant ; les vendeurs pourraient plus tard choisir le leur.
+- **Un métier à la fois, un changement par 24 h.** Changer ferme le service en cours.
+- **Pas de client PNJ** (confirmé le 30 novembre 2026) : sans autre joueur, seul le salaire rapporte.
+
+| Métier | Salaire par jour | Service | Prix | Effet pour le client | Coût par vente | Énergie minimale | Délai du client |
+|---|---|---|---|---|---|---|---|
+| Coursier du Dôme | 22 € | Repas chaud livré | 8 € | satiété +60, moral +10 | énergie −12, hygiène −5 | 30 | 2 h |
+| Vendeur au comptoir | 20 € | Pause gourmande | 5 € | satiété +30, énergie +10 | énergie −6 | 15 | 1 h |
+| Jardinier des Serres | 18 € | Panier des Serres | 6 € | satiété +35, moral +15 | énergie −8, hygiène −8 | 20 | 2 h |
+
+| Objet | Prix | Effets | Maximum dans le sac |
+|---|---|---|---|
+| Brioche | 4 € | satiété +25 | 20 |
+| Plat du jour | 9 € | satiété +55, moral +5 | 20 |
+| Café | 3 € | énergie +12 | 20 |
+| Roman | 12 € | moral +25 | 5 |
+
+- **Équilibre non réglé :** les salaires créent de la monnaie chaque jour, y compris pour les absents, alors que seule la boutique en retire. Le loyer, prévu en P1, est nécessaire.
+- **À faire avant d'ouvrir à d'autres joueurs :** les services montrent le nom et le visage du vendeur, et les ventes le nom du client. Il manque le filtre des insultes, le signalement et le blocage. La détection des comptes multiples qui s'achètent entre eux reste aussi à construire.
+- Les chiffres vivent dans `jobs`, `job_effects`, `items` et `item_effects`.
+- `available_services`, `my_sales`, `incoming_requests` et `my_service_requests` sont les seules fonctions qui montrent un autre personnage.
+
+### Logement (codé en P1, en production)
+
+| Logement | Loyer par jour | Repos toutes les 8 h |
+|---|---|---|
+| Lit au foyer | 5 € | énergie +40 |
+| Studio | 10 € | énergie +60, moral +10 |
+| Appartement avec vue | 18 € | énergie +80, moral +20, hygiène +15 |
+
+- La première journée se paie à l'entrée, puis chaque minuit (Paris), **après le salaire**. L'argent est retiré de la circulation.
+- Sans argent, le loyer devient un impayé enregistré (`rent_arrears`). Au troisième de suite, le bail prend fin. La dette reste due et empêche de louer à nouveau. Ces impayés serviront de preuves en P3.
+- Rattrapage de 7 jours au plus après une panne. Déménager ne remet pas à zéro le délai de repos. Le logement est facultatif.
+- **Valeurs de départ à équilibrer.** Les actions de base restent possibles sans logement ; le logement n'offre pas encore de confidentialité ni de décoration.
+
+## 2. Mémoire héritée (prévu, P3)
 
 **Posséder n'est pas savoir.** Seul le propriétaire d'un fragment peut l'utiliser comme preuve. Un ancien propriétaire peut encore en parler, mais comme d'une rumeur.
 
@@ -42,13 +128,28 @@ Document vivant : il garde les décisions et leurs raisons. Le périmètre et l'
 
 Les visiteurs n'ont accès à aucune table. Les joueurs ne peuvent écrire directement dans aucune.
 
+### Codé en P1 (en production)
+
+| Table | Rôle | Accès du joueur connecté |
+|---|---|---|
+| `world_clock_periods` | Rythme du temps, par périodes | Lecture |
+| `parties` | Identité commune (personnages pour l'instant) | Aucun |
+| `characters` | Personnages et PNJ | Lit les siens |
+| `private.reserved_name_terms`, `private.avatar_options` | Listes contrôlées par le serveur | Aucun |
+| `need_types`, `need_actions`, `need_action_effects` | Réglages des besoins | Lecture |
+| `character_needs`, `action_cooldowns` | État des personnages | Lit les siens |
+| `jobs`, `job_effects`, `items`, `item_effects` | Réglages de l'économie | Lecture |
+| `character_work`, `inventories`, `ledger_accounts`, `ledger_entries`, `service_sales` | Emploi, sac, argent et ventes | Lit les siens |
+| `service_requests` | Demandes de service | Lit les siennes |
+| `ledger_transactions` | Nature et date des mouvements | Aucun |
+
 ### Prévu
 
-- **Identité :** `parties` (personnages, sociétés, factions, institutions et successions), `characters` (`account_id` vide pour un PNJ), `character_needs`, `lineages`, `kinships`.
-- **Faits et argent :** `world_events` (ajout seul, sans texte libre), `ledger_accounts`, `ledger_transactions`, `ledger_entries`. Comptabilité en partie double, en centimes entiers, avec des comptes d'émission et de retrait.
-- **Vie (P1) :** `jobs`, `employments`, `work_shifts`, `shops`, `items`, `inventories`, `housing_units`, `leases`, `objectives`, `character_objectives`.
+- **Identité :** `parties` s'étendra aux sociétés, factions, institutions et successions ; viendront `character_needs`, `lineages`, `kinships`.
+- **Faits :** `world_events` (ajout seul, sans texte libre).
+- **Vie (P1) :** `housing_units`, `leases`, `objectives`, `character_objectives`.
 - **Profils (P1) :** `character_profiles` (brouillon et version publiée), `profile_comments`, `player_blocks`, `content_reports`, `moderation_actions`.
-- **Contrats :** `contracts`, `contract_parties`, `contract_obligations` (minimum en P2, complet en P3).
+- **Contrats :** `contracts`, `contract_parties`, `contract_obligations` (P2 ; transmission en P3).
 - **Moteur :** `world_clock_periods`, `tick_runs`, `action_requests` (délais entre actions et protection contre les doublons).
 
 ### Règles pour chaque migration
@@ -63,14 +164,29 @@ Les tests de `tests/db/` vérifient sur toutes les migrations : RLS activée, au
 ## 4. Comptes et protection des joueurs
 
 - **18+ (en place) :** c'est une **attestation, pas une vérification d'âge**. Le serveur refuse toute inscription sans elle et fixe lui-même sa date et sa méthode. La date de naissance n'est pas demandée. Une méthode validée juridiquement sera nécessaire avant l'ouverture publique.
-- **Authentification (en place dans l'app) :** Supabase Auth, flux PKCE et e-mail à confirmer. Si le lien est ouvert sur un autre appareil, il faut ensuite se connecter. L'inscription affiche le même message si l'adresse a déjà un compte. Les réglages Auth restent à envoyer et à tester sur le projet de développement.
+- **Authentification (en place dans l'app) :** Supabase Auth, flux PKCE et e-mail à confirmer. Si le lien est ouvert sur un autre appareil, il faut ensuite se connecter. L'inscription affiche le même message si l'adresse a déjà un compte. Les réglages Auth de `config.jsonc` sont appliqués en production depuis le 30 novembre 2026, et le parcours d'inscription a été testé ce jour-là. Ils contiennent des adresses `localhost`, à remplacer par l'adresse publique avant d'inviter un premier joueur.
 - **Équité (prévu) :** 3 personnages pour chaque compte et une seule voix par compte. Le premium ajoute seulement des emplacements de tenues et de décor. Les crédits ne peuvent être ni échangés ni convertis en argent du jeu. Entre personnages d'un même compte, les transferts directs sont bloqués, les transferts indirects surveillés et les successions contrôlées.
 - **RGPD (prévu) :** l'identité réelle est séparée du personnage. À la suppression du compte, ses données et ses textes libres sont supprimés, et le personnage est pseudonymisé. Les durées de conservation et les exceptions devront être validées juridiquement. Avec P0, supprimer l'utilisateur supprime son compte et détache les lignes du journal d'audit ; le joueur ne peut pas encore le faire dans l'app.
+
+### Contenu NSFW (annoncé, aucun contenu ni fonction ajoutés)
+
+- Demandé le 30 novembre 2026 : le jeu est réservé aux adultes, **du contenu NSFW pouvant y être utilisé**. La page de présentation et l'écran 18+ l'annoncent.
+- Avant d'autoriser un tel contenu : une **vérification d'âge solide** (l'attestation actuelle est une simple déclaration, et la loi française impose davantage aux contenus pornographiques ; à faire valider juridiquement), des règles écrites sur ce qui est permis (adultes uniquement, consentement), la modération avant affichage, le signalement, et un réglage pour afficher ou masquer ce contenu. Vérifier aussi les conditions des prestataires (hébergement, paiement).
+- Page de présentation : « / » pour les visiteurs déconnectés, avec connexion et inscription depuis la bannière. L'adresse saisie passe par l'état de navigation, jamais par l'URL.
+
+### Modération de base (codée en P1, en production)
+
+- **Noms :** une liste de mots interdits (mots entiers, sans accents) complète les mots réservés. C'est un premier filtre, contournable ; la modération humaine reste nécessaire.
+- **Blocage :** entre comptes, dans les deux sens. Services et demandes sont coupés, et les demandes en attente annulées.
+- **Signalement :** quatre motifs, sans texte libre ; un seul signalement ouvert par joueur visé, 10 par jour. Les soupçons de minorité passent en tête.
+- **File :** page « Modération », réservée aux rôles `moderator` et `admin`. Masquer, rétablir ou classer ; chaque décision est journalisée. Un modérateur ne traite pas son propre personnage, et le signaleur n'est pas montré.
+- Masquer un personnage le retire des services et des demandes. Il n'y a pas encore de suspension de compte, de recours, ni d'alerte aux modérateurs.
+- **Nommer un modérateur** (action serveur, dans l'éditeur SQL Supabase) : `insert into public.account_roles (account_id, role) values ('<identifiant du compte>', 'moderator');`
 
 ## 5. Profils et échanges (prévu, P1 et P4)
 
 - **Aucun chat**, public ou privé. La messagerie de P4 est différée, sans indicateur de présence ni de saisie. Les zones de discussion des pages 2 et 9 de la maquette sont remplacées par l'agenda et la liste des présents.
-- **Profil public :** brouillon → aperçu → publication. Le contenu est structuré, sans HTML libre, ni image importée avant P3. Les données de jeu ne sont pas modifiables. « Modifier » et « Voir mon profil public » n'apparaissent que sur son propre profil.
+- **Profil public :** brouillon → aperçu → publication. Le contenu est structuré, sans HTML libre, ni image importée avant P2. Les données de jeu ne sont pas modifiables. « Modifier » et « Voir mon profil public » n'apparaissent que sur son propre profil.
 - **Commentaires :** filtre serveur → attente → décision du joueur qui possède le profil. La maquette du profil aura un onglet « Commentaires » et une liste « À modérer », visible uniquement par ce joueur. Son accord ne remplace jamais les règles de la cité.
 
 ## 6. Design
@@ -95,6 +211,12 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 - Un test exige un contraste d'au moins 4,5 pour les textes courants et 3 pour le logo et le bord des champs. La couleur n'est jamais la seule information. Les simulations de daltonisme restent à faire quand les écrans utiliseront les couleurs des domaines.
 - À corriger en construisant ces écrans : les contrastes de la Place publique, de Travail et du bouton « Jugement » de Justice, ceux des initiales sur certains avatars, et la bannière du profil qui coupe l'avatar.
 
+### Plan de la cité
+
+- Plan des rues original en SVG sous le Dôme (demandé le 30 novembre 2026), sur l'accueil du joueur connecté uniquement, pas sur la page de présentation. Il remplace la grille « La cité » de la page 2 de la maquette.
+- Ouverts : Chez moi, Quartier des affaires (travail), Place des services, Boutique. Les autres lieux sont marqués « Bientôt ». Aucun compteur de présents tant que la présence n'existe pas.
+- La liste sous le plan porte les noms et la navigation au clavier ; sur mobile, seuls les lieux ouverts sont placés sur le plan. Positions dans `src/features/city/places.ts`.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.
@@ -110,13 +232,16 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 | Choix | Raison |
 |---|---|
 | Vite, sans rendu côté serveur | Le jeu se joue connecté ; pas besoin de référencer ses pages |
-| `--remote=<ref>` à chaque commande | La cible vient du fichier versionné `dev-project.json`, jamais d'un projet « lié » par erreur |
-| `--use-api` pour les Edge Functions | D'après l'aide de la CLI 3.4.0, le bundle se fait côté serveur, sans Docker. **À tester en ligne**, comme l'envoi des migrations |
+| Un seul projet Supabase, la production | Choix du 30 novembre 2026. Contrepartie : pas de copie en ligne pour essayer les migrations. D'où la simulation, les tests sur PGlite et l'absence de remise à zéro. **Recommandation :** réévaluer ce choix avant d'inviter un premier joueur extérieur |
+| Référence à recopier pour chaque écriture | Évite un envoi accidentel en production par les commandes `project` |
+| `--remote=<ref>` à chaque commande | La cible vient du fichier versionné `project.json`, jamais d'un projet « lié » par erreur |
+| `--use-api` pour les Edge Functions | Le bundle se fait côté serveur, sans Docker. L'envoi des migrations et le déploiement des fonctions sont confirmés avec la CLI 3.4.0 (30 novembre 2026) |
 | `config.jsonc` minimal | `config push` ne modifie que les réglages déclarés |
 | Nouveaux essais gérés par supabase-js | TanStack Query les multipliait : l'erreur arrivait après 37 s, contre environ 8 s maintenant |
+| Mode local avec PGlite dans le navigateur | Essayer le jeu sans toucher à la production. Un faux client (`src/local/`) rejoue les appels utilisés par l'app, avec la RLS. Exclu du build. À compléter quand l'app utilisera de nouveaux appels |
 | Vitest + PGlite | Les tests SQL et RLS tournent sans conteneur, en local et en CI |
 | Playwright à partir de P1 | Il servira aux premiers parcours de jeu. Les écrans de P0 sont vérifiés à la main dans un navigateur |
 
 Pour les tests, PGlite imite `auth.users`, `auth.uid()` et les rôles de l'API, avec des droits par défaut volontairement larges. La migration doit donc les retirer elle-même.
 
-`src/lib/database.types.ts` est écrit à la main jusqu'à la première génération depuis le projet de développement. La fonction publique `health` est accessible sans connexion : elle ne lit aucune donnée et n'utilise aucun secret.
+`src/lib/database.types.ts` est généré depuis le projet Supabase : relancer `npm run project -- types` après chaque migration. La fonction publique `health` est accessible sans connexion : elle ne lit aucune donnée et n'utilise aucun secret.

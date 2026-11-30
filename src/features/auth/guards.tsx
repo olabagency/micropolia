@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Navigate, Outlet } from 'react-router';
+import { Navigate, Outlet, useLocation } from 'react-router';
 import { CenteredPage } from '../../components/CenteredPage';
 import { LoadingPage } from '../../components/LoadingPage';
 import { Button } from '../../components/ui';
 import { requireSupabase } from '../../lib/supabase';
+import { LandingPage } from '../../pages/LandingPage';
 import { useSession } from './session';
 import { useSignOut } from './useSignOut';
 
@@ -23,6 +24,7 @@ export function MembersOnly() {
   const { t } = useTranslation();
   const session = useSession();
   const signOut = useSignOut();
+  const { pathname } = useLocation();
   const userId = session?.user.id;
   const account = useQuery({
     queryKey: ['account', userId],
@@ -39,7 +41,10 @@ export function MembersOnly() {
   });
 
   if (session === undefined) return <LoadingPage />;
-  if (session === null) return <Navigate to="/connexion" replace />;
+  if (session === null) {
+    // L'adresse principale présente le jeu ; les autres demandent de se connecter.
+    return pathname === '/' ? <LandingPage /> : <Navigate to="/connexion" replace />;
+  }
   if (account.isPending) return <LoadingPage />;
   if (account.data) return <Outlet />;
 

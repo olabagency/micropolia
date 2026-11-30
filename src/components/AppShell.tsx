@@ -1,20 +1,44 @@
-import { House, LogOut, Menu, type LucideIcon } from 'lucide-react';
+import {
+  BedDouble,
+  Briefcase,
+  HandHeart,
+  House,
+  LogOut,
+  Menu,
+  ShoppingBag,
+  type LucideIcon,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, Outlet } from 'react-router';
 import { useSignOut } from '../features/auth/useSignOut';
+import { useMyCharacters } from '../features/character/queries';
+import { useIncomingRequests } from '../features/economy/queries';
 import { ThemePicker } from '../features/theme/ThemePicker';
 import { Logo } from './Logo';
 import { Button } from './ui';
 
-type NavItem = { to: string; label: 'nav.home' | 'nav.menu'; icon: LucideIcon };
+type NavLabel = 'nav.home' | 'nav.housing' | 'nav.work' | 'nav.services' | 'nav.shop' | 'nav.menu';
+type NavItem = { to: string; label: NavLabel; icon: LucideIcon };
 
 // Une entrée s'ajoute seulement quand son écran existe (voir DESIGN.md).
-const SIDEBAR: NavItem[] = [{ to: '/', label: 'nav.home', icon: House }];
-const BOTTOM_BAR: NavItem[] = [...SIDEBAR, { to: '/menu', label: 'nav.menu', icon: Menu }];
+const HOME: NavItem = { to: '/', label: 'nav.home', icon: House };
+const HOUSING: NavItem = { to: '/logement', label: 'nav.housing', icon: BedDouble };
+const WORK: NavItem = { to: '/travail', label: 'nav.work', icon: Briefcase };
+const SERVICES: NavItem = { to: '/services', label: 'nav.services', icon: HandHeart };
+const SHOP: NavItem = { to: '/boutique', label: 'nav.shop', icon: ShoppingBag };
+
+const MENU: NavItem = { to: '/menu', label: 'nav.menu', icon: Menu };
+const SIDEBAR: NavItem[] = [HOME, HOUSING, WORK, SERVICES, SHOP, MENU];
+// Sur mobile, la boutique passe par le menu : cinq entrées au plus.
+const BOTTOM_BAR: NavItem[] = [HOME, HOUSING, WORK, SERVICES, MENU];
 
 export function AppShell() {
   const { t } = useTranslation();
   const signOut = useSignOut();
+  const characterId = useMyCharacters().data?.[0]?.id;
+  const pending = useIncomingRequests(characterId).data?.length ?? 0;
+  /** Seul « Travail » signale des demandes en attente. */
+  const alertFor = (to: string) => (to === '/travail' ? pending : 0);
 
   return (
     <div className="mx-auto flex max-w-[1440px] gap-5 p-4 pb-28 lg:p-5">
@@ -28,12 +52,13 @@ export function AppShell() {
               key={to}
               to={to}
               end
-              className="flex min-h-11 items-center gap-3 rounded-control px-2 font-semibold aria-[current=page]:bg-brand aria-[current=page]:text-white aria-[current=page]:shadow-card"
+              className={`flex min-h-11 items-center gap-3 rounded-control px-2 font-semibold aria-[current=page]:bg-brand aria-[current=page]:text-white aria-[current=page]:shadow-card ${alertFor(to) ? 'attention' : ''}`}
             >
               <span className="grid size-8 place-items-center rounded-[10px] bg-white/15">
                 <Icon aria-hidden size={18} />
               </span>
               {t(label)}
+              <PendingBadge count={alertFor(to)} className="ml-auto" />
             </NavLink>
           ))}
         </nav>
@@ -64,13 +89,28 @@ export function AppShell() {
             key={to}
             to={to}
             end
-            className="flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted aria-[current=page]:text-link"
+            className={`relative flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted aria-[current=page]:text-link ${alertFor(to) ? 'attention' : ''}`}
           >
             <Icon aria-hidden size={22} />
             {t(label)}
+            <PendingBadge count={alertFor(to)} className="absolute top-1 right-2" />
           </NavLink>
         ))}
       </nav>
     </div>
+  );
+}
+
+/** Nombre de demandes en attente, lisible aussi sans couleur ni animation. */
+function PendingBadge({ count, className }: { count: number; className: string }) {
+  const { t } = useTranslation();
+  if (!count) return null;
+  return (
+    <span
+      className={`grid min-w-6 place-items-center rounded-full bg-famille px-1.5 text-xs leading-6 font-bold text-white ${className}`}
+    >
+      <span aria-hidden>{count}</span>
+      <span className="sr-only">{t('nav.pending', { count })}</span>
+    </span>
   );
 }

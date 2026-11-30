@@ -9,9 +9,16 @@ import { GuestOnly, MembersOnly } from './features/auth/guards';
 import { SessionProvider } from './features/auth/SessionProvider';
 import { SignInPage } from './features/auth/SignInPage';
 import { SignUpPage } from './features/auth/SignUpPage';
+import { CharacterCreationPage } from './features/character/CharacterCreationPage';
+import { CharacterGate } from './features/character/CharacterGate';
 import { supabase } from './lib/supabase';
+import { HomeLifePage } from './pages/HomeLifePage';
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
+import { ModerationPage } from './pages/ModerationPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { ShopPage } from './pages/ShopPage';
+import { WorkPage } from './pages/WorkPage';
 
 export function App() {
   const { t } = useTranslation();
@@ -33,9 +40,19 @@ export function App() {
           <Route path="/auth/confirmation" element={<ConfirmationPage />} />
         </Route>
         <Route element={<MembersOnly />}>
-          <Route element={<AppShell />}>
-            <Route index element={<HomePage />} />
-            <Route path="/menu" element={<MenuPage />} />
+          <Route element={<CharacterGate mode="missing" />}>
+            <Route path="/creation" element={<CharacterCreationPage />} />
+          </Route>
+          <Route element={<CharacterGate mode="required" />}>
+            <Route element={<AppShell />}>
+              <Route index element={<HomePage />} />
+              <Route path="/logement" element={<HomeLifePage />} />
+              <Route path="/travail" element={<WorkPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/boutique" element={<ShopPage />} />
+              <Route path="/menu" element={<MenuPage />} />
+              <Route path="/moderation" element={<ModerationPage />} />
+            </Route>
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

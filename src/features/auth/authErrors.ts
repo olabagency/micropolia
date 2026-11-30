@@ -4,6 +4,7 @@ type ErrorName = keyof typeof fr.errors;
 
 const ERRORS: Record<string, ErrorName> = {
   invalid_credentials: 'invalid_credentials',
+  local_unknown_account: 'local_unknown_account',
   email_not_confirmed: 'email_not_confirmed',
   weak_password: 'weak_password',
   email_address_invalid: 'email_address_invalid',

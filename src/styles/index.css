@@ -59,6 +59,24 @@
   background-clip: text;
 }
 
+/* Bouton qui attend une réponse : clignotement lent, seulement si les animations sont permises. */
+@media (prefers-reduced-motion: no-preference) {
+  .attention {
+    animation: attention 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes attention {
+  50% {
+    background-color: var(--social-tint);
+    color: var(--social-text);
+  }
+}
+
+.attention {
+  box-shadow: inset 0 0 0 2px var(--social-text);
+}
+
 @layer base {
   body {
     min-height: 100dvh;

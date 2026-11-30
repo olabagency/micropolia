@@ -2,10 +2,11 @@ import { isAuthError } from '@supabase/supabase-js';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { CenteredPage } from '../../components/CenteredPage';
-import { Button, ErrorMessage, Field } from '../../components/ui';
-import { requireSupabase } from '../../lib/supabase';
+import { AuthLayout } from '../../components/AuthLayout';
+import { Button, buttonStyles, ErrorMessage, Field } from '../../components/ui';
+import { isLocalMode, requireSupabase } from '../../lib/supabase';
 import { authErrorKey } from './authErrors';
+import { PasswordField } from './PasswordField';
 import { ResendConfirmation } from './ResendConfirmation';
 
 export function SignInPage() {
@@ -19,7 +20,7 @@ export function SignInPage() {
   const errorCode = isAuthError(signIn.error) ? signIn.error.code : undefined;
 
   return (
-    <CenteredPage title={t('signIn.title')}>
+    <AuthLayout title={t('signIn.title')}>
       <form
         className="grid gap-4"
         onSubmit={(event) => {
@@ -32,10 +33,9 @@ export function SignInPage() {
         }}
       >
         <Field label={t('fields.email')} name="email" type="email" autoComplete="email" required />
-        <Field
+        <PasswordField
           label={t('fields.password')}
           name="password"
-          type="password"
           autoComplete="current-password"
           required
         />
@@ -44,6 +44,12 @@ export function SignInPage() {
           {t(signIn.isPending ? 'common.loading' : 'signIn.submit')}
         </Button>
       </form>
+      {isLocalMode && (
+        // `npm run dev` sert l'app reliée à Supabase sur ce port.
+        <a href="http://localhost:5173/connexion" className={buttonStyles.secondary}>
+          {t('signIn.online')}
+        </a>
+      )}
       {errorCode === 'email_not_confirmed' && signIn.variables && (
         <ResendConfirmation email={signIn.variables.email} />
       )}
@@ -53,6 +59,6 @@ export function SignInPage() {
           {t('signIn.link')}
         </Link>
       </p>
-    </CenteredPage>
+    </AuthLayout>
   );
 }
