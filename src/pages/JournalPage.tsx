@@ -1,4 +1,6 @@
 import {
+  ImageIcon,
+  ImageOff,
   CheckCheck,
   DoorOpen,
   HandCoins,
@@ -58,6 +60,8 @@ const ICONS: Record<EntryType, LucideIcon> = {
   comment_received: MessageSquare,
   comment_approved: CheckCheck,
   achievement: Medal,
+  image_approved: ImageIcon,
+  image_rejected: ImageOff,
   interaction_received: Heart,
   interaction_sent: HeartHandshake,
   note: PenLine,

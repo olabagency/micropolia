@@ -186,7 +186,7 @@ Les tests de `tests/db/` vérifient sur toutes les migrations : RLS activée, au
 ## 5. Profils et échanges (prévu, P1 et P4)
 
 - **Aucun chat**, public ou privé. La messagerie de P4 est différée, sans indicateur de présence ni de saisie. Les zones de discussion des pages 2 et 9 de la maquette sont remplacées par l'agenda et la liste des présents.
-- **Profil public :** brouillon → aperçu → publication. Le contenu est structuré, sans HTML libre, ni image importée avant P2. Les données de jeu ne sont pas modifiables. « Modifier » et « Voir mon profil public » n'apparaissent que sur son propre profil.
+- **Profil public :** brouillon → aperçu → publication. Le contenu est un document structuré (éditeur TipTap, JSON validé par liste blanche côté serveur, rendu par composants React, jamais de HTML libre). Les images (6 au plus, WebP réduit dans le navigateur, stockées en base) sont pré-modérées : invisibles des autres tant qu'un modérateur ne les a pas approuvées. Écart assumé avec la feuille de route, qui prévoyait les images en P2. Les données de jeu ne sont pas modifiables. « Modifier » et « Voir mon profil public » n'apparaissent que sur son propre profil.
 - **Commentaires :** filtre serveur → attente → décision du joueur qui possède le profil. La maquette du profil aura un onglet « Commentaires » et une liste « À modérer », visible uniquement par ce joueur. Son accord ne remplace jamais les règles de la cité.
 
 ## 6. Design

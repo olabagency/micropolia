@@ -65,6 +65,51 @@
   background-clip: text;
 }
 
+/* Texte enrichi des profils : même rendu dans l'éditeur et à la lecture. */
+.rich {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.rich > * + * {
+  margin-top: 0.75rem;
+}
+.rich h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+.rich h4 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--heading);
+}
+.rich ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.rich ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.rich blockquote {
+  border-left: 4px solid var(--link);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.rich hr {
+  border: 0;
+  border-top: 2px dashed var(--field-line);
+  margin-block: 1rem;
+}
+.rich p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted);
+  pointer-events: none;
+}
+
 /* Style dessin animé : relief sous les éléments, reflets et contours francs. Palette du site. */
 @utility candy {
   display: flex;

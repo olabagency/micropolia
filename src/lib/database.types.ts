@@ -1198,6 +1198,41 @@ export type Database = {
           published: boolean
         }[]
       }
+      upload_profile_image: {
+        Args: { p_character_id: string; p_data: string }
+        Returns: string
+      }
+      profile_image_data: { Args: { p_image_id: string }; Returns: string }
+      my_profile_images: {
+        Args: { p_character_id: string }
+        Returns: { id: string; status: string; size_bytes: number; created_at: string }[]
+      }
+      my_profile_doc: {
+        Args: { p_character_id: string }
+        Returns: {
+          draft_doc: Json | null
+          doc: Json | null
+          draft_bio: string | null
+          bio: string | null
+        }[]
+      }
+      save_profile: {
+        Args: { p_character_id: string; p_banner: string; p_mood: string | null; p_doc: Json }
+        Returns: undefined
+      }
+      public_profile_doc: { Args: { p_character_id: string }; Returns: Json }
+      image_moderation_queue: {
+        Args: never
+        Returns: { image_id: string; owner_name: string; size_bytes: number; created_at: string }[]
+      }
+      moderate_image: {
+        Args: { p_image_id: string; p_action: string }
+        Returns: undefined
+      }
+      my_interaction_totals: {
+        Args: { p_character_id: string }
+        Returns: { type: string; received: number; sent: number }[]
+      }
       publish_profile: { Args: { p_character_id: string }; Returns: undefined }
       report_comment: {
         Args: { p_comment_id: number; p_reason: string }

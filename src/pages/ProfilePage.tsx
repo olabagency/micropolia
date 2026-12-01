@@ -9,12 +9,14 @@ import { PlayerActions } from '../features/moderation/PlayerActions';
 import { Comments } from '../features/profile/Comments';
 import { ProfileCard } from '../features/profile/ProfileCard';
 import { usePublicProfile } from '../features/profile/queries';
+import { usePublicDoc } from '../features/profile/richtext/queries';
 
 /** Profil public d'un citoyen, avec ses commentaires. */
 export function ProfilePage() {
   const { t } = useTranslation();
   const { id } = useParams();
   const profile = usePublicProfile(id);
+  const doc = usePublicDoc(id);
   const myId = useMyCharacters().data?.[0]?.id;
 
   if (profile.isPending || !myId) {
@@ -44,6 +46,7 @@ export function ProfilePage() {
         banner={data.banner}
         mood={data.mood}
         bio={data.bio}
+        doc={doc.data}
       />
       {data.is_mine ? (
         <Link to="/profil" className={buttonStyles.secondary}>

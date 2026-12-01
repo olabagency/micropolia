@@ -19,6 +19,8 @@ export const ENTRY_TYPES = [
   'comment_received',
   'comment_approved',
   'achievement',
+  'image_approved',
+  'image_rejected',
   'interaction_received',
   'interaction_sent',
   'note',
@@ -69,6 +71,9 @@ export function describeEntry(entry: JournalEntry, t: Translate): string {
       return t('journal.events.objective', {
         objective: t(`citizenship.objectives.${text(d, 'objective')}.title`),
       });
+    case 'image_approved':
+    case 'image_rejected':
+      return t(`journal.events.${entry.type}`);
     case 'achievement':
       return t('journal.events.achievement', {
         achievement: t(`achievements.items.${text(d, 'achievement')}.name`),

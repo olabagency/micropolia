@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Button, Card, ErrorMessage } from '../components/ui';
+import { ProfileImage } from '../features/profile/richtext/ProfileImage';
+import { useImageQueue, useModerateImage } from '../features/profile/richtext/queries';
 import { useCommentModeration, useCommentQueue } from '../features/profile/queries';
 import {
   moderationErrorKey,
@@ -15,6 +17,8 @@ export function ModerationPage() {
   const command = useModerationCommand();
   const comments = useCommentQueue();
   const commentCommand = useCommentModeration();
+  const images = useImageQueue();
+  const imageCommand = useModerateImage();
 
   return (
     <div className="grid gap-5">
@@ -110,6 +114,34 @@ export function ModerationPage() {
                   {t('moderation.dismiss')}
                 </Button>
               )}
+            </div>
+          </div>
+        </Card>
+      ))}
+      <h2 className="text-2xl">{t('moderation.imagesTitle')}</h2>
+      {imageCommand.error && (
+        <ErrorMessage>{t(moderationErrorKey(imageCommand.error.message))}</ErrorMessage>
+      )}
+      {images.data?.length === 0 && <p className="text-muted">{t('moderation.emptyImages')}</p>}
+      {images.data?.map((row) => (
+        <Card key={row.image_id}>
+          <div className="grid gap-3">
+            <p className="font-semibold break-words">{row.owner_name}</p>
+            <ProfileImage id={row.image_id} />
+            <div className="grid gap-2 sm:grid-cols-2">
+              <Button
+                disabled={imageCommand.isPending}
+                onClick={() => imageCommand.mutate({ image: row.image_id, action: 'approve' })}
+              >
+                {t('moderation.approveImage')}
+              </Button>
+              <Button
+                variant="secondary"
+                disabled={imageCommand.isPending}
+                onClick={() => imageCommand.mutate({ image: row.image_id, action: 'reject' })}
+              >
+                {t('moderation.rejectImage')}
+              </Button>
             </div>
           </div>
         </Card>

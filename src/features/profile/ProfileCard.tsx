@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { AvatarImage } from '../character/AvatarImage';
 import { parseAvatar } from '../character/avatar';
 import { BANNER_COLORS, isBanner, isMood } from './options';
+import { RichTextView } from './richtext/RichTextView';
+import { isDocEmpty, type RichDoc } from './richtext/schema';
 
 type Props = {
   avatar: unknown;
@@ -11,10 +13,12 @@ type Props = {
   banner: string | null;
   mood: string | null;
   bio: string | null;
+  /** Texte enrichi ; s'il manque, on montre la présentation simple. */
+  doc?: RichDoc | null;
 };
 
 /** Profil tel que le voient les autres. Le texte est affiché comme texte, jamais comme HTML. */
-export function ProfileCard({ avatar, name, age, jobKey, banner, mood, bio }: Props) {
+export function ProfileCard({ avatar, name, age, jobKey, banner, mood, bio, doc }: Props) {
   const { t } = useTranslation();
   const [from, to] = BANNER_COLORS[isBanner(banner) ? banner : 'dawn'];
   const paragraphs = (bio ?? '').split(/\n{2,}/).filter((part) => part.trim() !== '');
@@ -40,7 +44,9 @@ export function ProfileCard({ avatar, name, age, jobKey, banner, mood, bio }: Pr
             {isMood(mood) && ` · ${t(`profile.moods.${mood}`)}`}
           </p>
         </div>
-        {paragraphs.length > 0 ? (
+        {doc && !isDocEmpty(doc) ? (
+          <RichTextView doc={doc} />
+        ) : paragraphs.length > 0 ? (
           <div className="grid gap-3">
             {paragraphs.map((part, index) => (
               <p key={index} className="break-words whitespace-pre-line">

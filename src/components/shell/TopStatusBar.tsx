@@ -40,22 +40,6 @@ export function TopStatusBar({ pending }: { pending: number }) {
               {character.first_name} {character.last_name}
             </span>
           )}
-          <Link
-            to="/parametres"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold hover:bg-white/10"
-          >
-            <Settings aria-hidden size={18} />
-            <span className="sr-only sm:not-sr-only">{t('nav.settings')}</span>
-          </Link>
-          <button
-            type="button"
-            disabled={signOut.isPending}
-            onClick={() => signOut.mutate()}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold hover:bg-white/10"
-          >
-            <LogOut aria-hidden size={18} />
-            <span className="sr-only sm:not-sr-only">{t('common.signOut')}</span>
-          </button>
         </div>
 
         <div className="flex items-center gap-3">
@@ -76,6 +60,26 @@ export function TopStatusBar({ pending }: { pending: number }) {
               {formatCityDate(new Date(now))}
             </span>
           </p>
+          <div className="flex items-center">
+            <Link
+              to="/parametres"
+              title={t('nav.settings')}
+              className="grid size-9 place-items-center rounded-full text-white/50 transition-colors hover:bg-white/10 hover:text-white focus-visible:text-white"
+            >
+              <Settings aria-hidden size={16} />
+              <span className="sr-only">{t('nav.settings')}</span>
+            </Link>
+            <button
+              type="button"
+              title={t('common.signOut')}
+              disabled={signOut.isPending}
+              onClick={() => signOut.mutate()}
+              className="grid size-9 place-items-center rounded-full text-white/50 transition-colors hover:bg-white/10 hover:text-white focus-visible:text-white disabled:opacity-40"
+            >
+              <LogOut aria-hidden size={16} />
+              <span className="sr-only">{t('common.signOut')}</span>
+            </button>
+          </div>
           <MobileMenu key={pathname} pending={pending} />
         </div>
       </div>

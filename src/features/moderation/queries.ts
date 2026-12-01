@@ -85,6 +85,8 @@ const ERRORS = [
   'own_character',
   'own_comment',
   'comment_not_found',
+  'own_image',
+  'image_not_found',
 ] as const;
 export function moderationErrorKey(message: string | undefined) {
   return `moderation.errors.${ERRORS.find((code) => code === message) ?? 'unknown'}` as const;

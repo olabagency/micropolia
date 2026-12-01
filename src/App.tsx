@@ -26,7 +26,7 @@ import { JournalPage } from './pages/JournalPage';
 import { ObjectivesPage } from './pages/ObjectivesPage';
 import { PlacePage } from './pages/PlacePage';
 import { PreviewPlacePage } from './pages/PreviewPlacePage';
-import { ProfileEditorPage } from './pages/ProfileEditorPage';
+import { ProfileHubPage } from './pages/ProfileHubPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { SoonPage } from './pages/SoonPage';
@@ -82,7 +82,7 @@ export function App() {
               <Route path="/docks" element={<PreviewPlacePage placeKey="docks" />} />
               <Route path="/place" element={<PlacePage />} />
               <Route path="/metier/:id" element={<JobPage />} />
-              <Route path="/profil" element={<ProfileEditorPage />} />
+              <Route path="/profil" element={<ProfileHubPage />} />
               <Route path="/profil/:id" element={<ProfilePage />} />
               <Route path="/moderation" element={<ModerationPage />} />
             </Route>

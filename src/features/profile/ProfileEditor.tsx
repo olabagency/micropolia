@@ -1,22 +1,26 @@
-import { Eye } from 'lucide-react';
-import { useState } from 'react';
+import { Eye, Save, Send } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Button, buttonStyles, Card, ErrorMessage } from '../components/ui';
-import { useMyCharacters } from '../features/character/queries';
-import { useMyInteractionsOpen, useSetInteractionsOpen } from '../features/interactions/queries';
-import { BANNERS, BIO_MAX, MOODS } from '../features/profile/options';
-import { ProfileCard } from '../features/profile/ProfileCard';
-import { profileErrorKey, useMyProfile, useProfileCommand } from '../features/profile/queries';
+import { Button, buttonStyles, Card, ErrorMessage } from '../../components/ui';
+import type { useMyCharacters } from '../character/queries';
+import { useMyInteractionsOpen, useSetInteractionsOpen } from '../interactions/queries';
+import { BANNERS, MOODS } from './options';
+import { ProfileCard } from './ProfileCard';
+import { profileErrorKey, useMyProfile, useProfileCommand } from './queries';
+import { RichEditor } from './richtext/RichEditor';
+import { useMyDoc, useMyImages, useSaveProfile, useUploadImage } from './richtext/queries';
+import { docFromText, emptyDoc, isDocEmpty, type RichDoc } from './richtext/schema';
 
-/** Éditeur : brouillon privé, aperçu, puis publication. */
-export function ProfileEditorPage() {
+type Character = NonNullable<ReturnType<typeof useMyCharacters>['data']>[number];
+
+/** Onglet « Mon profil » : texte enrichi en brouillon, aperçu, puis publication. */
+export function ProfileEditor({ character }: { character: Character }) {
   const { t } = useTranslation();
-  const character = useMyCharacters().data?.[0];
-  const profile = useMyProfile(character?.id);
-  if (!character) return null;
-  if (!profile.data) {
-    return profile.isError ? (
+  const profile = useMyProfile(character.id);
+  const mine = useMyDoc(character.id);
+  if (!profile.data || !mine.data) {
+    return profile.isError || mine.isError ? (
       <ErrorMessage>{t('profile.loadError')}</ErrorMessage>
     ) : (
       <p role="status" className="text-muted">
@@ -24,50 +28,90 @@ export function ProfileEditorPage() {
       </p>
     );
   }
-  return <Editor character={character} profile={profile.data} />;
+  const initial =
+    mine.data.draft ??
+    mine.data.published ??
+    (mine.data.draftBio || mine.data.bio
+      ? docFromText(mine.data.draftBio || mine.data.bio)
+      : emptyDoc());
+  return (
+    <Editor
+      character={character}
+      profile={profile.data}
+      initialDoc={initial}
+      published={mine.data.published}
+    />
+  );
 }
 
 type EditorProps = {
-  character: NonNullable<ReturnType<typeof useMyCharacters>['data']>[number];
+  character: Character;
   profile: NonNullable<ReturnType<typeof useMyProfile>['data']>;
+  initialDoc: RichDoc;
+  published: RichDoc | null;
 };
 
-function Editor({ character, profile }: EditorProps) {
+function Editor({ character, profile, initialDoc, published }: EditorProps) {
   const { t } = useTranslation();
   const command = useProfileCommand(character.id);
+  const save = useSaveProfile(character.id);
+  const upload = useUploadImage(character.id);
+  const images = useMyImages(character.id);
   const gestures = useMyInteractionsOpen(character.id);
   const setGestures = useSetInteractionsOpen(character.id);
   const [banner, setBanner] = useState(profile.draft_banner);
   const [mood, setMood] = useState<string | null>(profile.draft_mood);
-  const [bio, setBio] = useState(profile.draft_bio);
+  const [doc, setDoc] = useState<RichDoc>(initialDoc);
+  const [edited, setEdited] = useState(false);
   const [preview, setPreview] = useState(false);
   const [done, setDone] = useState<'saved' | 'published' | null>(null);
   const name = `${character.first_name} ${character.last_name}`;
-  const dirty =
-    banner !== profile.draft_banner || mood !== profile.draft_mood || bio !== profile.draft_bio;
-  const upToDate =
-    !dirty &&
-    profile.published_at !== null &&
-    banner === profile.banner &&
-    mood === profile.mood &&
-    bio === profile.bio;
+  const dirty = edited || banner !== profile.draft_banner || mood !== profile.draft_mood;
+  const failure = save.error ?? command.error;
 
-  const save = (after?: () => void) =>
-    command.mutate(
-      { type: 'save', banner, mood, bio },
+  // Un texte non enregistré ne doit pas disparaître sans prévenir.
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
+
+  const saveNow = (after?: () => void) =>
+    save.mutate(
+      { banner, mood, doc },
       {
         onSuccess: () => {
+          setEdited(false);
           setDone('saved');
           after?.();
         },
       },
     );
   const publish = () =>
-    save(() => command.mutate({ type: 'publish' }, { onSuccess: () => setDone('published') }));
+    saveNow(() => command.mutate({ type: 'publish' }, { onSuccess: () => setDone('published') }));
+
+  // Ctrl+S / Cmd+S enregistre le brouillon. Le gestionnaire est relu à chaque rendu.
+  const saveRef = useRef(saveNow);
+  useEffect(() => {
+    saveRef.current = saveNow;
+  });
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
+        event.preventDefault();
+        saveRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  const busy = save.isPending || command.isPending;
+  const upToDate = !dirty && profile.published_at !== null && published !== null;
 
   return (
     <div className="grid gap-5">
-      <h1 className="page-banner">{t('profile.editorTitle')}</h1>
       <p className="text-muted">{t('profile.editorIntro')}</p>
       <Card>
         <div className="grid gap-5">
@@ -113,43 +157,36 @@ function Editor({ character, profile }: EditorProps) {
             </div>
           </fieldset>
           <div className="grid gap-1.5">
-            <label htmlFor="bio" className="text-sm font-semibold">
-              {t('profile.bio')}
-            </label>
-            <textarea
-              id="bio"
-              rows={6}
-              value={bio}
-              maxLength={BIO_MAX}
-              aria-describedby="bio-hint"
-              onChange={(event) => setBio(event.target.value)}
-              className="w-full rounded-control border border-field-line bg-field px-4 py-3 text-base text-ink"
+            <span className="text-sm font-semibold">{t('profile.bio')}</span>
+            <RichEditor
+              initial={initialDoc}
+              imageStatus={images.data ?? {}}
+              uploadImage={(data) => upload.mutateAsync(data)}
+              onChange={(next) => {
+                setDoc(next);
+                setEdited(true);
+                setDone(null);
+              }}
             />
-            <p id="bio-hint" className="text-sm text-muted">
-              {t('profile.bioHint', { count: bio.length, max: BIO_MAX })}
-            </p>
           </div>
-          {command.error && (
-            <ErrorMessage>{t(profileErrorKey(command.error.message))}</ErrorMessage>
-          )}
+          {failure && <ErrorMessage>{t(profileErrorKey(failure.message))}</ErrorMessage>}
           {done && !dirty && (
             <p role="status" className="text-sm font-semibold">
               {t(done === 'published' ? 'profile.published' : 'profile.saved')}
             </p>
           )}
+          {dirty && <p className="text-sm text-muted">{t('profile.rich.unsaved')}</p>}
           <div className="grid gap-2 sm:grid-cols-3">
             <Button variant="secondary" onClick={() => setPreview(!preview)} aria-pressed={preview}>
               <Eye aria-hidden size={18} />
               {t('profile.preview')}
             </Button>
-            <Button
-              variant="secondary"
-              disabled={command.isPending || !dirty}
-              onClick={() => save()}
-            >
+            <Button variant="secondary" disabled={busy || !dirty} onClick={() => saveNow()}>
+              <Save aria-hidden size={18} />
               {t('profile.saveDraft')}
             </Button>
-            <Button disabled={command.isPending || upToDate} onClick={publish}>
+            <Button disabled={busy || upToDate} onClick={publish}>
+              <Send aria-hidden size={18} />
               {t('profile.publish')}
             </Button>
           </div>
@@ -165,7 +202,8 @@ function Editor({ character, profile }: EditorProps) {
             jobKey={null}
             banner={banner}
             mood={mood}
-            bio={bio}
+            bio={null}
+            doc={isDocEmpty(doc) ? null : doc}
           />
         </section>
       )}
