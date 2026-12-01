@@ -78,7 +78,7 @@ export function Celebrations() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-24 z-40 grid justify-items-center gap-2 px-4 lg:bottom-6"
+      className="pointer-events-none fixed inset-x-0 bottom-32 z-40 grid justify-items-center gap-2 px-4 lg:bottom-6"
     >
       <AnimatePresence>
         {toasts.map((toast) => (

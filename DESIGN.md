@@ -289,6 +289,14 @@ Première version, dans la palette et la maquette existantes : on ajoute du jeu 
 - **Journal de bord** : chaque geste laisse une ligne chez l'expéditeur et chez le destinataire (« Tu as fait un câlin à … », « … t'a fait un câlin »). Le nom de l'autre disparaît s'il est devenu bloqué ou masqué.
 - **Pas encore fait** : gestes hostiles (prévus en P4 avec consentement renforcé, zones refuges et contre-mesures), notification en direct au destinataire (il le voit dans son journal), signalement d'un geste (le blocage suffit pour l'instant).
 
+### Barre de navigation mobile « Meniscus » (1er décembre 2026)
+
+- **Composant 21st.dev « Meniscus liquid tab bar »** (`src/components/ui/meniscus-liquid-tab-bar.tsx`), copié tel quel (seuls des `!` de typage et une consigne ESLint ont été ajoutés). La bille suit la page ouverte, on peut la faire glisser, et le bord de la barre se creuse comme un liquide. Il remplace la barre du bas, **sur petit écran seulement** (masquée à partir de 1024 px, où la barre latérale prend le relais).
+- **Intégration** (`src/components/MobileTabBar.tsx`) : cinq onglets (Accueil, Plan de la cité, Place publique, Chez moi, Travail), icônes lucide, une couleur de bille par page ; l'onglet suit l'adresse (`useLocation`) et un appui navigue (`useNavigate`). Hors des onglets (Objectifs, Journal…), la bille reste sur le dernier onglet visité. Le thème clair ou sombre suit celui du site, y compris « Système ». La pastille de demandes en attente de Travail est conservée, posée au-dessus de l'onglet.
+- **Structure du projet** : le projet n'est pas organisé en shadcn (pas de `components.json`), mais il a déjà Tailwind 4, TypeScript, l'alias `@/` et `cn()`. Le dossier `src/components/ui/` accueille les composants collés depuis 21st.dev et shadcn ; **il coexiste avec le fichier `src/components/ui.tsx`** (nos boutons et cartes), que les imports `../components/ui` continuent de résoudre, le fichier passant avant le dossier. Pour éviter toute confusion, ce fichier pourra être renommé plus tard.
+- **Accessibilité** : la barre est un groupe d'onglets (`tablist`) dans une balise `nav` ; flèches, début et fin au clavier ; mouvements supprimés si le système demande moins d'animations.
+- La barre du haut n'affiche plus que des icônes sur petit écran, puisque la barre du bas porte les noms.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

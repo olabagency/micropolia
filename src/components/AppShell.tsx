@@ -21,6 +21,7 @@ import { CompactHud, SidebarHud } from '../features/citizenship/Hud';
 import { usePresenceHeartbeat } from '../features/place/queries';
 import { ThemePicker } from '../features/theme/ThemePicker';
 import { Logo } from './Logo';
+import { MobileTabBar } from './MobileTabBar';
 import { Button } from './ui';
 
 type NavLabel =
@@ -47,6 +48,14 @@ const JOURNAL: NavItem = { to: '/journal', label: 'nav.journal', icon: BookOpen 
 const TOP_BAR: NavItem[] = [HOME, MESSAGES, PLACE, JOURNAL];
 const SIDEBAR: NavItem[] = [HOME, MAP, PLACE, HOUSING, WORK];
 const BOTTOM_BAR: NavItem[] = SIDEBAR;
+/** Couleur de la bille de la barre mobile, par page. Claire : l'icône choisie est sombre. */
+const ACCENTS: Record<string, string> = {
+  '/': '#8fd3f4',
+  '/plan': '#a6e3a1',
+  '/place': '#f6c453',
+  '/logement': '#f7a8c8',
+  '/travail': '#b9a7ff',
+};
 
 export function AppShell() {
   const { t } = useTranslation();
@@ -59,7 +68,7 @@ export function AppShell() {
   const alertFor = (to: string) => (to === '/travail' ? pending : 0);
 
   return (
-    <div className="mx-auto flex max-w-[1440px] gap-5 p-4 pb-28 lg:p-5">
+    <div className="mx-auto flex max-w-[1440px] gap-5 p-4 pb-32 lg:p-5">
       <aside className="sticky top-5 hidden h-[calc(100dvh-2.5rem)] w-[248px] shrink-0 flex-col rounded-card bg-card p-4 shadow-card lg:flex">
         <div className="mb-4 px-1 pt-1">
           <Logo />
@@ -106,8 +115,8 @@ export function AppShell() {
                 {({ isActive }) => (
                   <>
                     <Icon aria-hidden size={18} />
-                    {/* Sur petit écran, seule la page active garde son texte. */}
-                    <span className={isActive ? '' : 'sr-only sm:not-sr-only'}>{t(label)}</span>
+                    {/* Sur petit écran, la barre du bas porte les noms : ici, des icônes seulement. */}
+                    <span className="sr-only sm:not-sr-only">{t(label)}</span>
                   </>
                 )}
               </NavLink>
@@ -133,23 +142,15 @@ export function AppShell() {
         </main>
       </div>
 
-      <nav
-        aria-label={t('nav.label')}
-        className="fixed inset-x-0 bottom-0 flex border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
-      >
-        {BOTTOM_BAR.map(({ to, label, icon: Icon }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end
-            className={`relative flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted aria-[current=page]:text-link ${alertFor(to) ? 'attention' : ''}`}
-          >
-            <Icon aria-hidden size={22} />
-            {t(label)}
-            <PendingBadge count={alertFor(to)} className="absolute top-1 right-2" />
-          </NavLink>
-        ))}
-      </nav>
+      <MobileTabBar
+        items={BOTTOM_BAR.map((item) => ({
+          to: item.to,
+          label: t(item.label),
+          icon: item.icon,
+          accent: ACCENTS[item.to] ?? '#b9a7ff',
+          badge: alertFor(item.to),
+        }))}
+      />
       <Celebrations />
     </div>
   );
