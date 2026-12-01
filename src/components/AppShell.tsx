@@ -112,13 +112,9 @@ export function AppShell() {
                 end
                 className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold whitespace-nowrap aria-[current=page]:bg-brand aria-[current=page]:text-white aria-[current=page]:shadow-card"
               >
-                {({ isActive }) => (
-                  <>
-                    <Icon aria-hidden size={18} />
-                    {/* Sur petit écran, la barre du bas porte les noms : ici, des icônes seulement. */}
-                    <span className="sr-only sm:not-sr-only">{t(label)}</span>
-                  </>
-                )}
+                <Icon aria-hidden size={18} />
+                {/* Sur petit écran, la barre du bas porte les noms : ici, des icônes seulement. */}
+                <span className="sr-only sm:not-sr-only">{t(label)}</span>
               </NavLink>
             ))}
           </nav>
