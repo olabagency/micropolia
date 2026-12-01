@@ -238,6 +238,37 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 - **Composants dans `src/components/motion/`** : `Stagger`, `Collapse`, `AnimatedNumber`. Ils sont écrits à la manière de 21st.dev, **pas téléchargés** : 21st.dev n'est pas joignable depuis l'environnement de développement dans le cloud.
 - **Pour ajouter un composant 21st.dev ou shadcn** : l'alias `@/` pointe sur `src/`, `cn()` est dans `src/lib/utils.ts`, et `clsx`, `tailwind-merge`, `class-variance-authority`, `motion` et `lucide-react` sont installés. Un composant collé se range dans `src/components/` ; ses couleurs sont à remplacer par nos jetons (`bg-card`, `text-ink`, `bg-brand`…), qui suivent les thèmes clair et sombre. Le texte reste en français, dans `src/i18n/fr.ts`.
 
+### Journal de bord (codé en P1, avancé depuis la P4 le 1er décembre 2026)
+
+**But.** L'histoire privée du personnage, écrite par le serveur au fil de sa vie, plus ses notes. Il prépare les souvenirs narratifs de la P3 (Mémoire héritée) : un journal de faits est la matière première d'un souvenir.
+
+**Principes**
+- **Le serveur seul écrit les faits.** Aucune écriture client, sauf les notes. Les entrées naissent de déclencheurs sur les tables d'actes existantes, sans toucher aux fonctions déjà en production.
+- **Une entrée = un type + des données**, jamais une phrase. Le texte se compose à l'affichage (`describeEntry`, `src/features/journal/describe.ts`), ce qui permet de changer ou de traduire les phrases sans réécrire l'historique. Un type inconnu d'une version future s'affiche en phrase neutre au lieu de casser la page.
+- **Privé.** Seul le propriétaire lit son journal, y compris pour les modérateurs. Aucune table n'est lisible directement. Le nom d'un autre joueur n'apparaît que s'il est encore visible pour le lecteur : bloqué ou masqué, il devient « Un citoyen ».
+- **Les faits ne s'effacent pas ; les notes oui.** Le journal est un témoignage de la vie du personnage.
+- **Sans date d'anniversaire** : aucune entrée n'annonce un anniversaire ni ne date l'âge, conformément à la décision du 30 novembre 2026. Le blocage d'un joueur n'est pas non plus journalisé.
+
+**Données** (`journal_event_types`, `journal_entries`) : 15 types répartis en 4 catégories.
+
+| Catégorie | Types | Source |
+|---|---|---|
+| Ma vie | `born`, `job_taken`, `moved_in`, `moved_out`, `objective`, `level_up` | création du personnage ; `character_work` ; `leases` ; `character_objectives` |
+| Argent | `salary`, `purchase`, `rent` | grand livre (`ledger_entries`) |
+| Rencontres | `service_sold`, `service_bought`, `profile_published`, `comment_received`, `comment_approved` | `service_sales` ; `character_profiles` ; `profile_comments` |
+| Notes | `note` | `add_journal_note` |
+
+- Les services passent par `service_sales`, pas par le grand livre, pour ne pas être comptés deux fois. Un changement de métier n'est noté que si le métier change. Le passage de rang n'est noté qu'une fois, même quand plusieurs objectifs sont validés par la même requête.
+- Un objectif entre au journal quand il est **validé** (signal de présence, une fois par minute au plus), pas à l'instant de l'acte.
+
+**Notes personnelles.** 500 caractères au plus, 20 par 24 heures, sans caractères de contrôle. Elles ne passent pas par le filtre des mots interdits de la cité, puisque personne d'autre ne les lit. Une note se supprime ; une autre entrée non.
+
+**Lecture.** `my_journal` renvoie les entrées de la plus récente à la plus ancienne, par pages de 30 (50 au plus), filtrables par catégorie, avec une pagination par identifiant. `journal_summary` donne les totaux par catégorie et la date de la première entrée. L'écran `/journal` regroupe les entrées par jour, filtre par catégorie et charge les plus anciennes à la demande.
+
+**Reprise de l'historique.** La migration reconstruit le journal des joueurs existants à partir des données déjà là : arrivée, métier actuel, objectifs, salaires, achats, loyers, services, publication du profil, dans l'ordre du temps. **Limites** : les changements de métier passés, les déménagements et les commentaires antérieurs ne sont pas reconstructibles (pas de date ou pas de trace) ; ils n'apparaissent qu'à partir de maintenant.
+
+**Pas encore fait** (prévu avec les phases suivantes) : entrées issues de la mort et de l'héritage (P3), des amis et interactions (P4), de la presse (P4), de la justice (P5) et de la politique (P6) ; export du journal ; épinglage ; lien d'une entrée vers sa page.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

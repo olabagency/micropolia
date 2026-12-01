@@ -27,3 +27,18 @@ export function formatSeen(date: Date): string {
   const short = new Intl.DateTimeFormat('fr-FR', { day: '2-digit', month: '2-digit' });
   return `${short.format(date)}/${CITY_YEAR} ${time.format(date)}`;
 }
+
+const fullDay = new Intl.DateTimeFormat('fr-FR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+});
+
+/** « lundi 1 décembre 2150 » : jour réel, année de la cité. */
+export function formatCityDay(date: Date): string {
+  return `${fullDay.format(date)} ${CITY_YEAR}`;
+}
+
+export function formatTime(date: Date): string {
+  return time.format(date);
+}

@@ -170,7 +170,7 @@ Principes qui guident chaque décision (valables à toutes les phases) :
 - Messagerie interne différée (boîte aux lettres), sans chat ni indicateur de présence ou de saisie.
 - Set d'interactions expressives amicales et hostiles, extensible, avec consentement / blocage / zones refuges / cooldowns.
 - Amis, carnet, visites de profil ; option pour réserver les commentaires de profil (P1) à ses amis.
-- Journal de bord (alimente les souvenirs narratifs §P3).
+- Journal de bord (alimente les souvenirs narratifs §P3). **Livré en avance en P1 (1er décembre 2026)** : faits écrits par le serveur, notes privées, filtres et pagination ; voir DESIGN.md. Les événements de la mort, des amis et de la presse s'y ajouteront avec leurs phases.
 - Presse & information (§info-guerre) : journal de la cité, articles joueurs, actualités automatiques par IA ; droit de réponse.
 - Premier back-office de modération, qui prolonge les outils de P1.
 

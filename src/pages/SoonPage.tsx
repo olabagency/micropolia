@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Card } from '../components/ui';
 
 /** Écran annoncé dans le menu, pas encore construit. */
-export function SoonPage({ page }: { page: 'messages' | 'journal' }) {
+export function SoonPage({ page }: { page: 'messages' }) {
   const { t } = useTranslation();
   return (
     <div className="grid max-w-2xl gap-5">

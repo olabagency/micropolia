@@ -1261,6 +1261,32 @@ export type Database = {
         }[]
       }
       citizenship_state: { Args: { p_character_id: string }; Returns: Json }
+      add_journal_note: {
+        Args: { p_body: string; p_character_id: string }
+        Returns: undefined
+      }
+      delete_journal_note: {
+        Args: { p_character_id: string; p_entry_id: number }
+        Returns: undefined
+      }
+      journal_summary: { Args: { p_character_id: string }; Returns: Json }
+      my_journal: {
+        Args: {
+          p_before?: number
+          p_category?: string
+          p_character_id: string
+          p_limit?: number
+        }
+        Returns: {
+          category: string
+          data: Json
+          id: number
+          occurred_at: string
+          other_id: string | null
+          other_name: string | null
+          type: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never

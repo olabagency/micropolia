@@ -19,6 +19,7 @@ import { BankPage } from './pages/BankPage';
 import { CityPage } from './pages/CityPage';
 import { HospitalPage } from './pages/HospitalPage';
 import { JobPage } from './pages/JobPage';
+import { JournalPage } from './pages/JournalPage';
 import { ObjectivesPage } from './pages/ObjectivesPage';
 import { PlacePage } from './pages/PlacePage';
 import { PreviewPlacePage } from './pages/PreviewPlacePage';
@@ -62,7 +63,7 @@ export function App() {
               <Route path="/centre-commercial" element={<ShopPage />} />
               <Route path="/boutique" element={<Navigate to="/centre-commercial" replace />} />
               <Route path="/messages" element={<SoonPage page="messages" />} />
-              <Route path="/journal" element={<SoonPage page="journal" />} />
+              <Route path="/journal" element={<JournalPage />} />
               <Route path="/objectifs" element={<ObjectivesPage />} />
               <Route path="/plan" element={<CityPage />} />
               <Route path="/banque" element={<BankPage />} />
