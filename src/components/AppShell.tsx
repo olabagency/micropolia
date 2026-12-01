@@ -11,7 +11,8 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, Outlet } from 'react-router';
+import { motion } from 'motion/react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSignOut } from '../features/auth/useSignOut';
 import { useMyCharacters } from '../features/character/queries';
 import { useIncomingRequests } from '../features/economy/queries';
@@ -48,6 +49,7 @@ const BOTTOM_BAR: NavItem[] = SIDEBAR;
 export function AppShell() {
   const { t } = useTranslation();
   const signOut = useSignOut();
+  const { pathname } = useLocation();
   const characterId = useMyCharacters().data?.[0]?.id;
   usePresenceHeartbeat(characterId);
   const pending = useIncomingRequests(characterId).data?.length ?? 0;
@@ -117,7 +119,14 @@ export function AppShell() {
           </Link>
         </header>
         <main>
-          <Outlet />
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
 

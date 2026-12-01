@@ -1,4 +1,5 @@
 import { LocateFixed, Minus, Plus, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   useCallback,
   useEffect,
@@ -263,7 +264,19 @@ export function CityExplorer({ className, interactive = true }: Props) {
           data-no-drag
           className="absolute inset-x-3 bottom-3 sm:right-auto sm:max-w-sm"
         >
-          {current && <PlaceCard place={current} onClose={() => setSelected(null)} />}
+          <AnimatePresence mode="wait">
+            {current && (
+              <motion.div
+                key={current.key}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 16 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+              >
+                <PlaceCard place={current} onClose={() => setSelected(null)} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 

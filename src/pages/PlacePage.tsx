@@ -2,6 +2,8 @@ import { CalendarDays, ChevronDown, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { Collapse } from '../components/motion/Collapse';
+import { StaggerItem, StaggerList } from '../components/motion/Stagger';
 import { Card, ErrorMessage } from '../components/ui';
 import { isLevel } from '../features/citizenship/state';
 import { PlayerActions } from '../features/moderation/PlayerActions';
@@ -112,11 +114,11 @@ export function PlacePage() {
           )}
           {players.data && shown.length === 0 && <p>{t('place.empty')}</p>}
 
-          <ul>
+          <StaggerList>
             {shown.map((player) => (
               <PlayerRow key={player.character_id} player={player} />
             ))}
-          </ul>
+          </StaggerList>
         </div>
       </section>
     </div>
@@ -134,7 +136,7 @@ function PlayerRow({ player }: { player: Player }) {
   const color = player.sex === 'female' ? 'text-femme-text' : 'text-homme-text';
 
   return (
-    <li className="grid gap-2 border-b border-dotted border-field-line py-4 last:border-b-0">
+    <StaggerItem className="grid gap-2 border-b border-dotted border-field-line py-4 last:border-b-0">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3">
           <Link
@@ -175,7 +177,7 @@ function PlayerRow({ player }: { player: Player }) {
           <span>{t('place.rank', { rank: t(`citizenship.levels.${player.rank_key}`) })}</span>
         )}
       </p>
-      {open && (
+      <Collapse open={open}>
         <div className="grid gap-2 rounded-control bg-page p-3">
           <div className="flex flex-wrap gap-x-5">
             <Link
@@ -195,7 +197,7 @@ function PlayerRow({ player }: { player: Player }) {
           </div>
           {!player.is_mine && <PlayerActions characterId={player.character_id} name={name} />}
         </div>
-      )}
-    </li>
+      </Collapse>
+    </StaggerItem>
   );
 }

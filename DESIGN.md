@@ -232,6 +232,12 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 - **Aucune récompense en argent** : les salaires créent déjà de la monnaie sans contrepartie, l'équilibre n'est pas réglé.
 - L'accueil montre la carte « Tes premiers pas » tant qu'il reste un objectif.
 
+### Animations (Motion) et composants 21st.dev
+
+- **Motion** (`motion/react`, paquet `motion`) anime l'interface : fondu de chaque page, appui sur les boutons, barre de progression des objectifs, solde qui glisse vers sa nouvelle valeur, listes qui arrivent une à une (Place publique, Objectifs), menu « Actions » qui se déplie, fiche d'un lieu du plan. `MotionConfig reducedMotion="user"` supprime les déplacements si le système demande moins d'animations ; les lecteurs d'écran lisent toujours la valeur finale (`AnimatedNumber`).
+- **Composants dans `src/components/motion/`** : `Stagger`, `Collapse`, `AnimatedNumber`. Ils sont écrits à la manière de 21st.dev, **pas téléchargés** : 21st.dev n'est pas joignable depuis l'environnement de développement dans le cloud.
+- **Pour ajouter un composant 21st.dev ou shadcn** : l'alias `@/` pointe sur `src/`, `cn()` est dans `src/lib/utils.ts`, et `clsx`, `tailwind-merge`, `class-variance-authority`, `motion` et `lucide-react` sont installés. Un composant collé se range dans `src/components/` ; ses couleurs sont à remplacer par nos jetons (`bg-card`, `text-ink`, `bg-brand`…), qui suivent les thèmes clair et sombre. Le texte reste en français, dans `src/i18n/fr.ts`.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

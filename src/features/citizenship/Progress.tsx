@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { percent, type CitizenshipState } from './state';
 
@@ -23,7 +24,12 @@ export function Progress({ state }: { state: CitizenshipState }) {
         aria-valuenow={value}
         className="h-3 overflow-hidden rounded-full bg-page"
       >
-        <div className="h-full rounded-full bg-brand" style={{ width: `${value}%` }} />
+        <motion.div
+          className="h-full rounded-full bg-brand"
+          initial={{ width: 0 }}
+          animate={{ width: `${value}%` }}
+          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+        />
       </div>
       <p className="text-sm text-muted">
         {state.next_level_key && state.next_min_points !== null

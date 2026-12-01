@@ -15,7 +15,8 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src", "tests", "scripts", "supabase/functions/_shared", "vite.config.ts"]
 }

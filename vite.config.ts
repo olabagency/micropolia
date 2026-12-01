@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { resolve } from 'node:path';
 import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { isSecretKey } from './src/lib/env.ts';
@@ -13,6 +14,8 @@ export default defineConfig(({ mode }) => {
   }
   return {
     plugins: [react(), tailwindcss()],
+    // « @/ » désigne src/ : les composants shadcn et 21st.dev s'importent ainsi.
+    resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
     // PGlite (mode local) charge lui-même ses fichiers WebAssembly.
     optimizeDeps: { exclude: ['@electric-sql/pglite'] },
     // Port fixe : il fait partie des adresses de retour autorisées par Supabase Auth.

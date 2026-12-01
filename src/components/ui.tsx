@@ -1,3 +1,4 @@
+import { motion, type HTMLMotionProps } from 'motion/react';
 import { useId, type ComponentProps, type ReactNode } from 'react';
 
 const BUTTON =
@@ -8,10 +9,17 @@ export const buttonStyles = {
   secondary: `${BUTTON} border border-field-line bg-field text-ink`,
 };
 
-type ButtonProps = ComponentProps<'button'> & { variant?: keyof typeof buttonStyles };
+type ButtonProps = HTMLMotionProps<'button'> & { variant?: keyof typeof buttonStyles };
 
 export function Button({ variant = 'primary', type = 'button', ...props }: ButtonProps) {
-  return <button type={type} className={buttonStyles[variant]} {...props} />;
+  return (
+    <motion.button
+      type={type}
+      className={buttonStyles[variant]}
+      whileTap={props.disabled ? undefined : { scale: 0.97 }}
+      {...props}
+    />
+  );
 }
 
 export function Card({ children }: { children: ReactNode }) {

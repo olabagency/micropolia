@@ -1,6 +1,7 @@
 import { Wallet } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AnimatedNumber } from '../../components/motion/AnimatedNumber';
 import { Button, Card, ErrorMessage } from '../../components/ui';
 import { useMyCharacters } from '../character/queries';
 import { useEconomy } from './queries';
@@ -12,7 +13,7 @@ export function WalletPill({ cents }: { cents: number }) {
     <p className="inline-flex min-h-11 items-center gap-2 rounded-full bg-economie-tint px-4 font-semibold text-economie-text">
       <Wallet aria-hidden size={18} />
       <span className="sr-only">{t('economy.balance')}</span>
-      {formatMoney(cents)}
+      <AnimatedNumber value={cents} format={formatMoney} />
     </p>
   );
 }

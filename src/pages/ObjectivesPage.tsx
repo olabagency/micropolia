@@ -1,6 +1,7 @@
 import { Check, Circle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { StaggerItem, StaggerList } from '../components/motion/Stagger';
 import { Card, ErrorMessage } from '../components/ui';
 import { useMyCharacters } from '../features/character/queries';
 import { Progress } from '../features/citizenship/Progress';
@@ -31,11 +32,11 @@ export function ObjectivesPage() {
           <Card>
             <Progress state={state.data} />
           </Card>
-          <ul className="grid gap-3">
+          <StaggerList className="grid gap-3">
             {state.data.objectives.map((objective) => {
               const finished = objective.completed_at !== null;
               return (
-                <li key={objective.key}>
+                <StaggerItem key={objective.key}>
                   <Card>
                     <div className="flex items-start gap-3">
                       <span
@@ -76,10 +77,10 @@ export function ObjectivesPage() {
                       )}
                     </div>
                   </Card>
-                </li>
+                </StaggerItem>
               );
             })}
-          </ul>
+          </StaggerList>
         </>
       )}
     </div>
