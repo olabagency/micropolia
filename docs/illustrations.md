@@ -71,6 +71,15 @@ vert doux (`#9be07a`, côtés `#5fae52`). Gardez-la identique d'une icône à l'
 > rounded towers of different heights, violet to blue gradient background circle, golden rim. Symmetrical,
 > readable at 40 pixels. Square image.
 
+## État des livraisons
+
+- **Reçues (1er décembre 2026) : `hub-map`, `hub-mail`, `hub-square`, `hub-journal`.** Elles ont été envoyées en `.jpg` avec le damier gris et blanc **dessiné dans l'image** (un `.jpg` ne peut pas être transparent). J'ai retiré le damier et l'ombre par traitement d'image, refait une ombre douce en vraie transparence, et recadré les quatre avec le même cadre (512 × 512, `.webp`). Le résultat est propre, mais il reste de petites imperfections de bord (un léger liseré sombre autour de l'île, quelques éclats du halo de la fontaine) : **si vous pouvez fournir les originaux en `.png` ou `.webp` avec une vraie transparence, ils les remplaceront avec un meilleur rendu.**
+- **À fournir : `guide`, `mascot`, `logo`.** Les fichiers déposés dans votre dossier ne sont pas parvenus jusqu'ici (votre copie locale n'est pas synchronisée avec le dépôt). Envoyez-les en pièce jointe dans la conversation, ou ajoutez-les au dépôt (`git add src/assets/illustrations`, puis `commit` et `push`).
+
+### Comment vérifier qu'une image est vraiment transparente
+
+Un damier gris et blanc affiché par un logiciel de retouche est normal ; il l'est **aussi quand il est dessiné dans l'image** : les deux cas se ressemblent. Pour le savoir : posez l'image sur un fond de couleur (dans Keynote, Figma, ou un simple navigateur avec un fond rose). Si le damier reste visible, il est dans les pixels. Un `.jpg` n'est jamais transparent : exportez en `.png` ou `.webp`.
+
 ## Conseils de fabrication
 
 - **Fond transparent** : si l'outil ne sait pas le faire, demandez « on a plain solid white background » et
