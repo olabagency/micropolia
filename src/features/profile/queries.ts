@@ -104,6 +104,7 @@ export function useProfileCommand(characterId: string) {
         queryClient.invalidateQueries({ queryKey: ['profile'] }),
         queryClient.invalidateQueries({ queryKey: ['my-profile'] }),
         queryClient.invalidateQueries({ queryKey: ['comments'] }),
+        queryClient.invalidateQueries({ queryKey: ['citizenship'] }),
       ]),
   });
 }

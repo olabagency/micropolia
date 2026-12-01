@@ -1,4 +1,4 @@
-import { Check, Circle } from 'lucide-react';
+import { Check, Medal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { StaggerItem, StaggerList } from '../components/motion/Stagger';
@@ -45,7 +45,7 @@ export function ObjectivesPage() {
                         {finished ? (
                           <Check aria-hidden size={18} />
                         ) : (
-                          <Circle aria-hidden size={18} />
+                          <Medal aria-hidden size={18} />
                         )}
                       </span>
                       <div className="min-w-0 flex-1">
@@ -67,6 +67,16 @@ export function ObjectivesPage() {
                           </p>
                         )}
                       </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${finished ? 'bg-social-tint text-social-text' : 'bg-page text-muted'}`}
+                      >
+                        {t(
+                          objective.points > 1 ? 'citizenship.rewardOther' : 'citizenship.reward',
+                          {
+                            count: objective.points,
+                          },
+                        )}
+                      </span>
                       {!finished && (
                         <Link
                           to={OBJECTIVE_LINKS[objective.key]}

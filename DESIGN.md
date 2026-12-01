@@ -270,6 +270,15 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 
 **Pas encore fait** (prévu avec les phases suivantes) : entrées issues de la mort et de l'héritage (P3), des amis et interactions (P4), de la presse (P4), de la justice (P5) et de la politique (P6) ; export du journal ; épinglage ; lien d'une entrée vers sa page.
 
+### Gamification du design (1er décembre 2026)
+
+Première version, dans la palette et la maquette existantes : on ajoute du jeu sans changer ce qui fonctionne.
+- **Bandeau joueur** (`Hud`, en haut de la barre latérale ; sur petit écran, portrait cerclé dans la barre du haut) : portrait cerclé de la couleur du rang, rang, barre de progression vers le rang suivant, argent qui glisse. Il mène à la page Objectifs.
+- **Rangs colorés** (`ranks.tsx`) : Nouveau venu (vie), Résident (économie), Citoyen (politique), Notable (social, or), chacun avec son icône. Couleurs tirées des jetons de domaine, donc lisibles en clair et en sombre.
+- **Célébrations** (`Celebrations`) : un objectif accompli ou un nouveau rang fait apparaître une notification ; le nouveau rang ajoute des confettis. Le navigateur retient ce qui a déjà été fêté : rien n'est fêté à la première visite (on ne célèbre pas l'historique) ni deux fois. Sans animation si le système demande moins de mouvement ; les notifications sont lues par les lecteurs d'écran.
+- **Boutons à relief** : ils s'enfoncent à l'appui. Les **objectifs** se présentent en quêtes, avec leur récompense en points.
+- Pas de points ni de récompense en argent : l'équilibre de l'économie n'est pas réglé.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

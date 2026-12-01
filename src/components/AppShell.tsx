@@ -16,6 +16,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSignOut } from '../features/auth/useSignOut';
 import { useMyCharacters } from '../features/character/queries';
 import { useIncomingRequests } from '../features/economy/queries';
+import { Celebrations } from '../features/citizenship/Celebrations';
+import { CompactHud, SidebarHud } from '../features/citizenship/Hud';
 import { usePresenceHeartbeat } from '../features/place/queries';
 import { ThemePicker } from '../features/theme/ThemePicker';
 import { Logo } from './Logo';
@@ -59,9 +61,10 @@ export function AppShell() {
   return (
     <div className="mx-auto flex max-w-[1440px] gap-5 p-4 pb-28 lg:p-5">
       <aside className="sticky top-5 hidden h-[calc(100dvh-2.5rem)] w-[248px] shrink-0 flex-col rounded-card bg-card p-4 shadow-card lg:flex">
-        <div className="mb-6 px-1 pt-1">
+        <div className="mb-4 px-1 pt-1">
           <Logo />
         </div>
+        <SidebarHud />
         <nav aria-label={t('nav.label')} className="grid gap-1">
           {SIDEBAR.map(({ to, label, icon: Icon }) => (
             <NavLink
@@ -89,8 +92,8 @@ export function AppShell() {
 
       <div className="min-w-0 flex-1">
         <header className="sticky top-2 z-20 mb-5 flex items-center gap-2 rounded-full bg-card/95 p-1.5 shadow-card backdrop-blur lg:top-5">
-          <div className="hidden px-2 sm:block lg:hidden">
-            <Logo />
+          <div className="lg:hidden">
+            <CompactHud />
           </div>
           <nav aria-label={t('nav.topLabel')} className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
             {TOP_BAR.map(({ to, label, icon: Icon }) => (
@@ -147,6 +150,7 @@ export function AppShell() {
           </NavLink>
         ))}
       </nav>
+      <Celebrations />
     </div>
   );
 }

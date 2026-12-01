@@ -136,6 +136,7 @@ export function useEconomyCommand(characterId: string) {
         queryClient.invalidateQueries({ queryKey: ['economy', characterId] }),
         queryClient.invalidateQueries({ queryKey: ['services', characterId] }),
         queryClient.invalidateQueries({ queryKey: ['character-state', characterId] }),
+        queryClient.invalidateQueries({ queryKey: ['citizenship'] }),
       ]),
   });
 }

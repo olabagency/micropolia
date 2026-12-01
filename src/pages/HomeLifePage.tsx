@@ -88,7 +88,7 @@ function Housing({ characterId, balance, state, updatedAt }: Props) {
     },
     onSettled: () =>
       Promise.all(
-        ['housing', 'economy', 'character-state'].map((key) =>
+        ['housing', 'economy', 'character-state', 'citizenship'].map((key) =>
           queryClient.invalidateQueries({ queryKey: [key, characterId] }),
         ),
       ),

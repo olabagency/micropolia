@@ -5,8 +5,9 @@ const BUTTON =
   'inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control px-5 py-2.5 text-center font-semibold disabled:opacity-60';
 
 export const buttonStyles = {
-  primary: `${BUTTON} bg-brand text-white shadow-card`,
-  secondary: `${BUTTON} border border-field-line bg-field text-ink`,
+  // Relief sous le bouton : il « s'enfonce » à l'appui (voir whileTap plus bas).
+  primary: `${BUTTON} bg-brand text-white shadow-[0_4px_0_0_rgb(24_18_80/45%)]`,
+  secondary: `${BUTTON} border border-field-line bg-field text-ink shadow-[0_3px_0_0_var(--field-line)]`,
 };
 
 type ButtonProps = HTMLMotionProps<'button'> & { variant?: keyof typeof buttonStyles };
@@ -16,7 +17,8 @@ export function Button({ variant = 'primary', type = 'button', ...props }: Butto
     <motion.button
       type={type}
       className={buttonStyles[variant]}
-      whileTap={props.disabled ? undefined : { scale: 0.97 }}
+      whileHover={props.disabled ? undefined : { y: -1 }}
+      whileTap={props.disabled ? undefined : { y: 3, scale: 0.98 }}
       {...props}
     />
   );

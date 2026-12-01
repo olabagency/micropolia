@@ -658,6 +658,18 @@ export const fr = {
       unknown: 'L’action a échoué. Réessaie dans un instant.',
     },
   },
+  hud: {
+    open: 'Voir mes objectifs et mon rang',
+    progress: 'Progression vers le rang suivant',
+    toNext_one: 'Encore {{count}} objectif : {{name}}',
+    toNext_other: 'Encore {{count}} objectifs : {{name}}',
+    maxed: 'Rang maximum atteint',
+  },
+  celebrate: {
+    objectiveTitle: 'Objectif accompli !',
+    levelTitle: 'Nouveau rang !',
+    close: 'Fermer',
+  },
   citizenship: {
     title: 'Objectifs',
     intro: 'Tes premiers pas dans la cité. Chaque objectif atteint te fait monter en citoyenneté.',
@@ -679,6 +691,8 @@ export const fr = {
     doneOn: 'Accompli le {{when}}',
     go: 'Y aller',
     homeTitle: 'Tes premiers pas',
+    reward: '+{{count}} point',
+    rewardOther: '+{{count}} points',
     seeAll: 'Tous les objectifs',
     objectives: {
       job: { title: 'Choisis un métier', how: 'Il te verse un salaire chaque jour à minuit.' },
