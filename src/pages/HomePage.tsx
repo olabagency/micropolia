@@ -2,14 +2,11 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Card } from '../components/ui';
-import { AvatarImage } from '../features/character/AvatarImage';
-import { parseAvatar } from '../features/character/avatar';
 import { useMyCharacters } from '../features/character/queries';
 import { Progress } from '../features/citizenship/Progress';
 import { useCitizenship } from '../features/citizenship/queries';
 import { OBJECTIVE_LINKS, remaining } from '../features/citizenship/state';
 import { CityExplorer } from '../features/city/CityExplorer';
-import { NeedsPanel } from '../features/needs/NeedsPanel';
 import { WalletPill } from '../features/economy/EconomyPage';
 import { useEconomy } from '../features/economy/queries';
 import { formatCityDate } from '../lib/cityDate';
@@ -32,7 +29,6 @@ export function HomePage() {
   const citizenship = useCitizenship(character?.id).data;
 
   if (!character) return null; // CharacterGate garantit qu'il existe.
-  const avatar = parseAvatar(character.avatar);
   return (
     <div className="grid gap-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
@@ -97,30 +93,6 @@ export function HomePage() {
         </div>
         <CityExplorer interactive={false} className="h-[300px] sm:h-[400px]" />
       </section>
-      <div className="grid items-start gap-5 md:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
-        {/* Sur mobile, les besoins passent avant le portrait. */}
-        <div className="order-2 md:order-1">
-          <Card>
-            <div className="grid justify-items-center gap-3 text-center">
-              <AvatarImage avatar={avatar} className="aspect-[4/11] w-40 rounded-card" />
-              <p className="font-title text-xl font-extrabold break-words text-heading">
-                {character.first_name} {character.last_name}
-              </p>
-              <Link
-                to="/objectifs"
-                className="rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white"
-              >
-                {citizenship && citizenship.level_key !== 'newcomer'
-                  ? t(`citizenship.levels.${citizenship.level_key}`)
-                  : t(`character.level.${avatar.body}`)}
-              </Link>
-            </div>
-          </Card>
-        </div>
-        <div className="order-1 md:order-2">
-          <NeedsPanel characterId={character.id} />
-        </div>
-      </div>
     </div>
   );
 }

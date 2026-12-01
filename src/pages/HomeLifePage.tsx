@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BedDouble, Building, House, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button, Card, ErrorMessage } from '../components/ui';
+import { VitalsSection } from '../features/character/VitalsSection';
 import { EconomyPage } from '../features/economy/EconomyPage';
 import { formatMoney, type EconomyState } from '../features/economy/state';
 import {
@@ -98,6 +99,7 @@ function Housing({ characterId, balance, state, updatedAt }: Props) {
 
   return (
     <>
+      <VitalsSection />
       {command.error && <ErrorMessage>{t(housingErrorKey(command.error.message))}</ErrorMessage>}
       {debt > 0 && (
         <section className="grid gap-3 rounded-card border-2 border-danger bg-danger-tint p-6 text-danger">
