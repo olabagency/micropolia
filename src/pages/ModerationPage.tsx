@@ -17,7 +17,7 @@ export function ModerationPage() {
   const commentCommand = useCommentModeration();
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <h1 className="page-banner">{t('moderation.queueTitle')}</h1>
       {command.error && <ErrorMessage>{t(moderationErrorKey(command.error.message))}</ErrorMessage>}
       {queue.isError && <ErrorMessage>{t('moderation.denied')}</ErrorMessage>}

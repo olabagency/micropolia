@@ -35,7 +35,7 @@ export function ProfilePage() {
   const name = `${data.first_name} ${data.last_name}`;
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <ProfileCard
         avatar={data.avatar}
         name={name}

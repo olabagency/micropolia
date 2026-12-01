@@ -5,7 +5,7 @@ import { Card } from '../components/ui';
 export function SoonPage({ page }: { page: 'messages' | 'family' }) {
   const { t } = useTranslation();
   return (
-    <div className="grid max-w-2xl gap-5">
+    <div className="grid gap-5">
       <h1 className="page-banner">{t(`soon.${page}.title`)}</h1>
       <Card>
         <div className="grid gap-3">

@@ -19,7 +19,7 @@ function Hospital({ characterId }: { characterId: string }) {
   const weakest = state.data?.needs.filter((need) => need.low).sort((a, b) => a.value - b.value)[0];
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <PlaceHero placeKey="hospital" />
       <Card>
         <section aria-labelledby="checkup-title" className="grid gap-3">

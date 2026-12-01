@@ -66,7 +66,7 @@ function Editor({ character, profile }: EditorProps) {
     save(() => command.mutate({ type: 'publish' }, { onSuccess: () => setDone('published') }));
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <h1 className="page-banner">{t('profile.editorTitle')}</h1>
       <p className="text-muted">{t('profile.editorIntro')}</p>
       <Card>

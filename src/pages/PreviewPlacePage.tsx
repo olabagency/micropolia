@@ -7,7 +7,7 @@ import { PlaceHero } from '../features/places/PlaceHero';
 export function PreviewPlacePage({ placeKey }: { placeKey: PlaceKey }) {
   const { t } = useTranslation();
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <PlaceHero placeKey={placeKey}>
         <p className="w-fit rounded-full bg-card/70 px-3 py-1 text-sm font-semibold">
           {t('city.soon')}

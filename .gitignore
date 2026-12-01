@@ -12,3 +12,6 @@ test-results/
 !.env.example
 supabase/.temp/
 supabase/.branches/
+
+# Originaux des illustrations (avant retrait du damier) : gardés en local, pas dans le dépôt.
+art-originals/

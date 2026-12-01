@@ -45,7 +45,7 @@ export function PlacePage() {
   const today = cityDayParts(new Date(now));
 
   return (
-    <div className="grid max-w-4xl gap-6">
+    <div className="grid gap-6">
       <h1 className="page-banner">{t('place.title')}</h1>
 
       <Card>

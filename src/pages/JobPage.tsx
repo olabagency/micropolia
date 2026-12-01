@@ -51,7 +51,7 @@ function Job({ myId, data }: { myId: string; data: Data }) {
   const paragraphs = data.presentation.split(/\n{2,}/).filter((part) => part.trim() !== '');
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <header className={`rounded-card border-l-8 p-5 ${style.row}`}>
         <p className="text-sm font-semibold">{t('place.jobOf')}</p>
         <h1 className="text-3xl break-words">{jobName}</h1>

@@ -88,7 +88,7 @@ function Journal({ characterId }: { characterId: string }) {
   const days = useMemo(() => groupByDay(entries, (iso) => formatCityDay(new Date(iso))), [entries]);
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <header>
         <h1 className="page-banner">{t('journal.title')}</h1>
         <p className="mt-1 text-muted">{t('journal.intro')}</p>

@@ -1,7 +1,7 @@
 import { ArrowLeft, LogOut, ShieldCheck, UserRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Logo } from '../components/Logo';
+import { TopStatusBar } from '../components/shell/TopStatusBar';
 import { Button, buttonStyles, Card } from '../components/ui';
 import { useSession } from '../features/auth/session';
 import { useSignOut } from '../features/auth/useSignOut';
@@ -17,9 +17,9 @@ export function SettingsPage() {
   const blocks = useBlocks();
   const moderation = useModerationCommand();
   return (
-    <div className="mx-auto grid max-w-xl gap-6 p-4 pb-12 lg:py-8">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <Logo />
+    <div className="mx-auto grid max-w-[1280px] gap-5 p-3 pb-12 sm:p-5">
+      <TopStatusBar pending={0} />
+      <div>
         <Link
           to="/"
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-card px-4 font-semibold shadow-card"
@@ -27,7 +27,7 @@ export function SettingsPage() {
           <ArrowLeft aria-hidden size={18} />
           {t('menu.back')}
         </Link>
-      </header>
+      </div>
       <h1 className="page-banner">{t('menu.title')}</h1>
       <Link to="/profil" className={buttonStyles.primary}>
         <UserRound aria-hidden size={18} />

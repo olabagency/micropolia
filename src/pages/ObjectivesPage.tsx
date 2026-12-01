@@ -16,7 +16,7 @@ export function ObjectivesPage() {
   const state = useCitizenship(characterId);
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <header>
         <h1 className="page-banner">{t('citizenship.title')}</h1>
         <p className="mt-1 text-muted">{t('citizenship.intro')}</p>

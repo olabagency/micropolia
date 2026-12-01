@@ -76,6 +76,26 @@ vert doux (`#9be07a`, côtés `#5fae52`). Gardez-la identique d'une icône à l'
 - **Reçues (1er décembre 2026) : `hub-map`, `hub-mail`, `hub-square`, `hub-journal`.** Elles ont été envoyées en `.jpg` avec le damier gris et blanc **dessiné dans l'image** (un `.jpg` ne peut pas être transparent). J'ai retiré le damier et l'ombre par traitement d'image, refait une ombre douce en vraie transparence, et recadré les quatre avec le même cadre (512 × 512, `.webp`). Le résultat est propre, mais il reste de petites imperfections de bord (un léger liseré sombre autour de l'île, quelques éclats du halo de la fontaine) : **si vous pouvez fournir les originaux en `.png` ou `.webp` avec une vraie transparence, ils les remplaceront avec un meilleur rendu.**
 - **À fournir : `guide`, `mascot`, `logo`.** Les fichiers déposés dans votre dossier ne sont pas parvenus jusqu'ici (votre copie locale n'est pas synchronisée avec le dépôt). Envoyez-les en pièce jointe dans la conversation, ou ajoutez-les au dépôt (`git add src/assets/illustrations`, puis `commit` et `push`).
 
+### Retirer le damier vous-même (guide, mascotte, logo)
+
+Le script `scripts/remove-checkerboard.py` retire le damier dessiné dans une image, refait une ombre douce
+transparente, recadre et écrit un `.webp` à vraie transparence. Il n'efface jamais l'original : il le range
+dans `art-originals/` (ignoré par git). Il lui faut Pillow et numpy (`pip3 install pillow numpy`).
+
+Depuis la racine du projet, sur votre Mac :
+
+```
+python3 scripts/remove-checkerboard.py src/assets/illustrations/guide.jpg --shadow feet --size 640
+python3 scripts/remove-checkerboard.py src/assets/illustrations/mascot.jpg --shadow feet
+python3 scripts/remove-checkerboard.py src/assets/illustrations/logo.jpg --shadow none
+```
+
+Pour chaque image, il affiche le chemin d'un **aperçu sur trois fonds de couleur** : ouvrez-le avant de garder
+le résultat. `--shadow tile` convient aux îles, `feet` aux personnages, `none` à un emblème. Si un bord est mal
+détouré, gardez l'original et envoyez-le-moi : on ajuste.
+
+Ensuite : rechargez la page, puis `git add src/assets/illustrations`, `git commit`, `git push`.
+
 ### Comment vérifier qu'une image est vraiment transparente
 
 Un damier gris et blanc affiché par un logiciel de retouche est normal ; il l'est **aussi quand il est dessiné dans l'image** : les deux cas se ressemblent. Pour le savoir : posez l'image sur un fond de couleur (dans Keynote, Figma, ou un simple navigateur avec un fond rose). Si le damier reste visible, il est dans les pixels. Un `.jpg` n'est jamais transparent : exportez en `.png` ou `.webp`.

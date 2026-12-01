@@ -27,7 +27,7 @@ function Bank({ characterId }: { characterId: string }) {
   const statement = useStatement(characterId);
 
   return (
-    <div className="grid max-w-3xl gap-5">
+    <div className="grid gap-5">
       <PlaceHero placeKey="bank">
         {economy.data && <WalletPill cents={economy.data.balance_cents} />}
       </PlaceHero>
