@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Card, ErrorMessage } from '../components/ui';
+import { isLevel } from '../features/citizenship/state';
 import { PlayerActions } from '../features/moderation/PlayerActions';
 import { useOnlinePlayers } from '../features/place/queries';
 import { sexStyle } from '../features/place/sex';
@@ -168,8 +169,11 @@ function PlayerRow({ player }: { player: Player }) {
           <ChevronDown aria-hidden size={16} />
         </button>
       </div>
-      <p className="text-sm text-muted">
-        {t('place.lastSeen', { when: formatSeen(new Date(player.seen_at)) })}
+      <p className="flex flex-wrap gap-x-6 text-sm text-muted">
+        <span>{t('place.lastSeen', { when: formatSeen(new Date(player.seen_at)) })}</span>
+        {isLevel(player.rank_key) && (
+          <span>{t('place.rank', { rank: t(`citizenship.levels.${player.rank_key}`) })}</span>
+        )}
       </p>
       {open && (
         <div className="grid gap-2 rounded-control bg-page p-3">

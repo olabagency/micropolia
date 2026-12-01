@@ -5,6 +5,9 @@ import { Card } from '../components/ui';
 import { AvatarImage } from '../features/character/AvatarImage';
 import { parseAvatar } from '../features/character/avatar';
 import { useMyCharacters } from '../features/character/queries';
+import { Progress } from '../features/citizenship/Progress';
+import { useCitizenship } from '../features/citizenship/queries';
+import { OBJECTIVE_LINKS, remaining } from '../features/citizenship/state';
 import { CityExplorer } from '../features/city/CityExplorer';
 import { NeedsPanel } from '../features/needs/NeedsPanel';
 import { WalletPill } from '../features/economy/EconomyPage';
@@ -26,6 +29,8 @@ export function HomePage() {
     if (due) void refetch();
   }, [due, refetch]);
 
+  const citizenship = useCitizenship(character?.id).data;
+
   if (!character) return null; // CharacterGate garantit qu'il existe.
   const avatar = parseAvatar(character.avatar);
   return (
@@ -44,6 +49,40 @@ export function HomePage() {
           <HomeWallet characterId={character.id} />
         </div>
       </header>
+      {citizenship && remaining(citizenship).length > 0 && (
+        <Card>
+          <section aria-labelledby="first-steps" className="grid gap-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="first-steps" className="text-xl">
+                {t('citizenship.homeTitle')}
+              </h2>
+              <Link to="/objectifs" className="font-semibold text-link underline">
+                {t('citizenship.seeAll')}
+              </Link>
+            </div>
+            <Progress state={citizenship} />
+            <ul className="grid gap-2 sm:grid-cols-3">
+              {remaining(citizenship)
+                .slice(0, 3)
+                .map((objective) => (
+                  <li key={objective.key}>
+                    <Link
+                      to={OBJECTIVE_LINKS[objective.key]}
+                      className="block min-h-14 rounded-control border border-field-line p-3"
+                    >
+                      <span className="block font-semibold">
+                        {t(`citizenship.objectives.${objective.key}.title`)}
+                      </span>
+                      <span className="block text-sm text-muted">
+                        {t(`citizenship.objectives.${objective.key}.how`)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        </Card>
+      )}
       <section aria-labelledby="city-title" className="grid gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="city-title" className="text-xl">
@@ -67,9 +106,14 @@ export function HomePage() {
               <p className="font-title text-xl font-extrabold break-words text-heading">
                 {character.first_name} {character.last_name}
               </p>
-              <p className="rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white">
-                {t(`character.level.${avatar.body}`)}
-              </p>
+              <Link
+                to="/objectifs"
+                className="rounded-full bg-brand px-3 py-1 text-sm font-semibold text-white"
+              >
+                {citizenship && citizenship.level_key !== 'newcomer'
+                  ? t(`citizenship.levels.${citizenship.level_key}`)
+                  : t(`character.level.${avatar.body}`)}
+              </Link>
             </div>
           </Card>
         </div>

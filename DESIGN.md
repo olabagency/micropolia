@@ -224,6 +224,14 @@ La [maquette](docs/maquettes/micropolia-maquettes.pdf) est la référence. Elle 
 - Structure reprise, style non repris : bandeau de titre, carte **Agenda** (jour, mois, année 2150, événements du jour : aucun pour l'instant), puis onglet **Citoyens en ligne** avec recherche, tri (nom, connexion récente, âge) et une ligne par joueur : nom coloré (bleu homme, rose femme, avec libellé), âge et métier, bouton **Actions** (profil, page métier, signaler, bloquer), heure de dernière connexion.
 - Pas repris, faute de données ou par choix : nombre de visiteurs d'un profil, rang, statut familial. Un joueur reste affiché une heure après son dernier signal.
 
+### Objectifs et citoyenneté (codés en P1)
+
+- **7 objectifs** d'onboarding, en données (`objectives`) : choisir un métier, toucher de l'argent (salaire ou service), se loger, faire un achat, vendre un service, publier son profil, commenter un profil. 1 point chacun.
+- **Validation par le serveur** : `private.objective_done` lit ce que le joueur a fait (tables existantes). Aucune écriture client. Un objectif validé le reste, avec sa date (`character_objectives`) : le Journal de bord s'en servira. Le signal de présence et la lecture de l'état les mettent à jour.
+- **4 rangs**, en données (`citizenship_levels`) : Nouveau venu (0 point), Résident (2), Citoyen (4), Notable (7). Le rang s'affiche sur l'accueil, la page `/objectifs` et la Place publique.
+- **Aucune récompense en argent** : les salaires créent déjà de la monnaie sans contrepartie, l'équilibre n'est pas réglé.
+- L'accueil montre la carte « Tes premiers pas » tant qu'il reste un objectif.
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

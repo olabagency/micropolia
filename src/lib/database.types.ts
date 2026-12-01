@@ -1240,6 +1240,7 @@ export type Database = {
           is_mine: boolean
           job_key: string | null
           last_name: string
+          rank_key: string
           seen_at: string
           sex: string
         }[]
@@ -1249,6 +1250,7 @@ export type Database = {
         Returns: undefined
       }
       touch_presence: { Args: { p_character_id: string }; Returns: undefined }
+      citizenship_state: { Args: { p_character_id: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

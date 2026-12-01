@@ -86,7 +86,7 @@ Principes qui guident chaque décision (valables à toutes les phases) :
 - Commentaires de profil : chaque commentaire reste en attente jusqu'à la décision du joueur qui possède le profil. Ce joueur peut l'approuver, le refuser ou le supprimer ensuite, bloquer son auteur et fermer les commentaires. L'auteur peut supprimer ses propres commentaires.
 - Modération de base : filtrage des profils et des commentaires côté serveur, signalement, blocage et limite d'envoi ; file minimale pour les modérateurs, qui peuvent masquer ou rétablir un contenu (décisions journalisées). L'accord du joueur ne remplace jamais les règles de la cité.
 - Service d'envoi d'e-mails (SMTP) configuré avant le premier test par une personne extérieure à l'équipe du projet Supabase.
-- Objectifs d'onboarding + niveaux de citoyenneté.
+- Objectifs d'onboarding + niveaux de citoyenneté. **Fait (1er décembre 2026)** : 7 objectifs (métier, argent, logement, achat, service vendu, profil publié, commentaire) validés par le serveur d'après les actes du joueur, 4 rangs (Nouveau venu, Résident, Citoyen, Notable). Les points ne donnent pas d'argent. Reste le test d'un joueur extérieur.
 - Citoyens PNJ IA de base (densité réglable) pour que la cité ne soit jamais vide.
 
 ### Definition of Done
