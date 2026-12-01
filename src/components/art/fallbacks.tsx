@@ -221,6 +221,21 @@ function LogoMark({ className, alt }: Props) {
   );
 }
 
+function ComaArt({ className, alt }: Props) {
+  return (
+    <Frame className={className} alt={alt}>
+      <path d="M52 40c-14-6-24-22-14-32 10-8 26 0 28 14l-4 14Z" fill="#b6e36b" {...line} />
+      <ellipse cx="46" cy="22" rx="4" ry="6" fill="#fff" {...line} strokeWidth={2} />
+      <path d="M40 104V52c0-14 10-22 24-22s24 8 24 22v52Z" fill="#c9cbd6" {...line} />
+      <path d="M40 104h48v8H40Z" fill="#8f92a3" {...line} />
+      <text x="64" y="68" textAnchor="middle" fontSize="18" fontWeight="800" fill={INK}>
+        RIP
+      </text>
+      <path d="M20 108c4-10 10-12 16-8l4 8" fill="#ffd9b0" {...line} />
+    </Frame>
+  );
+}
+
 export const FALLBACKS: Record<ArtKey, ComponentType<Props>> = {
   'hub-map': HubMap,
   'hub-mail': HubMail,
@@ -229,4 +244,5 @@ export const FALLBACKS: Record<ArtKey, ComponentType<Props>> = {
   guide: Guide,
   mascot: Mascot,
   logo: LogoMark,
+  coma: ComaArt,
 };

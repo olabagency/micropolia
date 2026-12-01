@@ -1068,6 +1068,8 @@ export type Database = {
           id: string
           last_name: string
           next_birthday_at: string
+          status: string
+          coma_at: string | null
         }[]
       }
       my_sales: {
@@ -1197,6 +1199,11 @@ export type Database = {
           mood: string | null
           published: boolean
         }[]
+      }
+      coma_state: { Args: { p_character_id: string }; Returns: Json }
+      release_soul: {
+        Args: { p_character_id: string; p_confirm: string }
+        Returns: undefined
       }
       upload_profile_image: {
         Args: { p_character_id: string; p_data: string }

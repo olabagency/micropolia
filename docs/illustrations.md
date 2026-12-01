@@ -3,7 +3,7 @@
 Le site affiche un dessin provisoire pour chaque image. **Dès que vous déposez un fichier au bon nom dans
 `src/assets/illustrations/`, il le remplace**, sans toucher au code. Rien d'autre à faire.
 
-## 7 images à produire
+## 8 images à produire
 
 | Fichier | Où il sert | Taille conseillée | Fond | Priorité |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ Le site affiche un dessin provisoire pour chaque image. **Dès que vous déposez
 | `guide.webp` | Personnage guide de l'accueil, à côté de la bulle | 640 × 900 | transparent | 2 |
 | `mascot.webp` | Mascotte de l'accueil, à côté de l'astuce du jour | 400 × 520 | transparent | 2 |
 | `logo.webp` | Emblème, dans la barre du haut | 512 × 512 | transparent | 3 |
+| `coma.webp` | Page de coma : fantôme vert et pierre tombale « RIP » | 512 × 512 | transparent | 3 |
 
 Formats acceptés : `.webp` (conseillé), `.png`, `.jpg`, `.svg`. Poids visé : moins de 200 Ko par image.
 Les icônes s'affichent à 56 px (mobile) et 96 px (ordinateur) : prévoir un dessin lisible en petit.
@@ -70,6 +71,11 @@ vert doux (`#9be07a`, côtés `#5fae52`). Gardez-la identique d'une icône à l'
 > [Style commun] Round badge emblem: a glass dome seen from the front sheltering a tiny skyline of five
 > rounded towers of different heights, violet to blue gradient background circle, golden rim. Symmetrical,
 > readable at 40 pixels. Square image.
+
+### `coma` — page de coma (512 × 512)
+> [Style commun] A cute lime-green ghost peeking from behind a grey gravestone engraved "RIP" (the only
+> letters allowed here), a small hand sticking out of the grass at the foot of the stone. Slightly
+> comical, not scary. Square image.
 
 ## État des livraisons
 

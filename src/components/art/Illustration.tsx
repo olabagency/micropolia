@@ -9,6 +9,7 @@ export const ART_KEYS = [
   'guide',
   'mascot',
   'logo',
+  'coma',
 ] as const;
 export type ArtKey = (typeof ART_KEYS)[number];
 

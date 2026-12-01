@@ -26,6 +26,7 @@ import { JournalPage } from './pages/JournalPage';
 import { ObjectivesPage } from './pages/ObjectivesPage';
 import { PlacePage } from './pages/PlacePage';
 import { PreviewPlacePage } from './pages/PreviewPlacePage';
+import { ComaPage, ComaPreviewPage } from './pages/ComaPage';
 import { ProfileHubPage } from './pages/ProfileHubPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -84,6 +85,8 @@ export function App() {
               <Route path="/metier/:id" element={<JobPage />} />
               <Route path="/profil" element={<ProfileHubPage />} />
               <Route path="/profil/:id" element={<ProfilePage />} />
+              <Route path="/coma" element={<ComaPage />} />
+              <Route path="/apercu-coma" element={<ComaPreviewPage />} />
               <Route path="/moderation" element={<ModerationPage />} />
             </Route>
             {/* Une page unique, sans menu latéral. */}

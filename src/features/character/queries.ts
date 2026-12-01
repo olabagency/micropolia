@@ -16,3 +16,8 @@ export function useMyCharacters() {
     },
   });
 }
+
+/** Vrai si le personnage du joueur est dans le coma : le jeu est alors verrouillé. */
+export function useInComa() {
+  return useMyCharacters().data?.[0]?.status === 'coma';
+}

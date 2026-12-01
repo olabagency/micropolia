@@ -2,7 +2,7 @@ import { BedDouble, Briefcase, House, Landmark, Map, type LucideIcon } from 'luc
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
-import { useMyCharacters } from '../features/character/queries';
+import { useInComa, useMyCharacters } from '../features/character/queries';
 import { Celebrations } from '../features/citizenship/Celebrations';
 import { SidebarHud } from '../features/citizenship/Hud';
 import { useIncomingRequests } from '../features/economy/queries';
@@ -31,7 +31,10 @@ const TABS: Tab[] = [
 export function AppShell() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const characterId = useMyCharacters().data?.[0]?.id;
+  const inComa = useInComa();
+  // Dans le coma : ni présence, ni requêtes de jeu (le serveur les refuse de toute façon).
+  const mine = useMyCharacters().data?.[0]?.id;
+  const characterId = inComa ? undefined : mine;
   usePresenceHeartbeat(characterId);
   /** Demandes de service en attente : elles font clignoter « Mon boulot ». */
   const pending = useIncomingRequests(characterId).data?.length ?? 0;
@@ -43,7 +46,7 @@ export function AppShell() {
       <div className="mt-5 grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
         <aside className="hidden lg:block">
           <div className="sticky top-5 grid gap-5">
-            <SidebarHud />
+            {!inComa && <SidebarHud />}
             <MainMenu pending={pending} />
           </div>
         </aside>
@@ -58,16 +61,18 @@ export function AppShell() {
           </motion.div>
         </main>
       </div>
-      <Celebrations />
-      <MobileTabBar
-        items={TABS.map((tab) => ({
-          to: tab.to,
-          label: t(tab.label),
-          icon: tab.icon,
-          accent: tab.accent,
-          badge: tab.to === '/travail' ? pending : 0,
-        }))}
-      />
+      {!inComa && <Celebrations />}
+      {!inComa && (
+        <MobileTabBar
+          items={TABS.map((tab) => ({
+            to: tab.to,
+            label: t(tab.label),
+            icon: tab.icon,
+            accent: tab.accent,
+            badge: tab.to === '/travail' ? pending : 0,
+          }))}
+        />
+      )}
     </div>
   );
 }
