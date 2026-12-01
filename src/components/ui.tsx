@@ -25,7 +25,11 @@ export function Button({ variant = 'primary', type = 'button', ...props }: Butto
 }
 
 export function Card({ children }: { children: ReactNode }) {
-  return <section className="rounded-card bg-card p-6 shadow-card sm:p-8">{children}</section>;
+  return (
+    <section className="rounded-card border-2 border-line bg-card p-6 shadow-[0_5px_0_0_var(--line)] sm:p-8">
+      {children}
+    </section>
+  );
 }
 
 type FieldProps = Omit<ComponentProps<'input'>, 'id'> & {

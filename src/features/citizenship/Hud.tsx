@@ -93,25 +93,3 @@ export function SidebarHud() {
     </Link>
   );
 }
-
-/** Version réduite pour la barre du haut sur petit écran : portrait cerclé de la couleur du rang. */
-export function CompactHud() {
-  const { t } = useTranslation();
-  const { character, citizenship } = useHud();
-  if (!character) return null;
-  const rank = citizenship ? RANKS[citizenship.level_key] : RANKS.newcomer;
-  return (
-    <Link
-      to="/objectifs"
-      aria-label={t('hud.open')}
-      className="grid size-11 shrink-0 place-items-center rounded-full"
-      style={{ background: `var(--${rank.domain}-strong)` }}
-    >
-      <AvatarImage
-        avatar={parseAvatar(character.avatar)}
-        view="face"
-        className="size-9 rounded-full"
-      />
-    </Link>
-  );
-}

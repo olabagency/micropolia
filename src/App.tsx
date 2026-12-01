@@ -16,7 +16,10 @@ import { HomeLifePage } from './pages/HomeLifePage';
 import { HomePage } from './pages/HomePage';
 import { ModerationPage } from './pages/ModerationPage';
 import { BankPage } from './pages/BankPage';
+import { AchievementsPage } from './pages/AchievementsPage';
+import { BagPage } from './pages/BagPage';
 import { CityPage } from './pages/CityPage';
+import { FaqPage } from './pages/FaqPage';
 import { HospitalPage } from './pages/HospitalPage';
 import { JobPage } from './pages/JobPage';
 import { JournalPage } from './pages/JournalPage';
@@ -65,6 +68,10 @@ export function App() {
               <Route path="/messages" element={<SoonPage page="messages" />} />
               <Route path="/journal" element={<JournalPage />} />
               <Route path="/objectifs" element={<ObjectivesPage />} />
+              <Route path="/succes" element={<AchievementsPage />} />
+              <Route path="/sac" element={<BagPage />} />
+              <Route path="/famille" element={<SoonPage page="family" />} />
+              <Route path="/faq" element={<FaqPage />} />
               <Route path="/plan" element={<CityPage />} />
               <Route path="/banque" element={<BankPage />} />
               <Route path="/hopital" element={<HospitalPage />} />

@@ -40,7 +40,7 @@ function Loaded({ characterId, title, children }: Props & { characterId: string 
   return (
     <div className="grid gap-5">
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl">{title}</h1>
+        <h1 className="page-banner flex-1">{title}</h1>
         {economy.data && <WalletPill cents={economy.data.balance_cents} />}
       </header>
       {economy.data ? (

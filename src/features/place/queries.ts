@@ -6,6 +6,7 @@ const HEARTBEAT_MS = 60_000;
 
 /** Signale que le joueur est connecté tant que l'app est ouverte. */
 export function usePresenceHeartbeat(characterId: string | undefined) {
+  const queryClient = useQueryClient();
   useEffect(() => {
     if (!characterId) return;
     const beat = () => {
@@ -13,7 +14,7 @@ export function usePresenceHeartbeat(characterId: string | undefined) {
       // L'appel ne part que si on attend son résultat : sans « then », rien n'est envoyé.
       void requireSupabase()
         .rpc('touch_presence', { p_character_id: characterId })
-        .then(() => undefined);
+        .then(() => queryClient.invalidateQueries({ queryKey: ['city-counts'] }));
     };
     beat();
     const timer = window.setInterval(beat, HEARTBEAT_MS);
@@ -22,7 +23,7 @@ export function usePresenceHeartbeat(characterId: string | undefined) {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', beat);
     };
-  }, [characterId]);
+  }, [characterId, queryClient]);
 }
 
 export function useOnlinePlayers() {
@@ -68,4 +69,24 @@ export function useSaveJobPresentation(characterId: string) {
 const ERRORS = ['text_not_allowed', 'text_too_long', 'no_job'] as const;
 export function placeErrorKey(message: string | undefined) {
   return `place.errors.${ERRORS.find((code) => code === message) ?? 'unknown'}` as const;
+}
+
+/** Totaux de la cité pour la barre du haut : inscrits, actifs (7 jours) et connectés (1 heure). */
+export function useCityCounts() {
+  return useQuery({
+    queryKey: ['city-counts'],
+    refetchInterval: 60_000,
+    queryFn: async () => {
+      const { data, error } = await requireSupabase().rpc('city_counts');
+      if (error) throw error;
+      const row = data[0];
+      return row
+        ? {
+            registered: Number(row.registered),
+            active: Number(row.active),
+            online: Number(row.online),
+          }
+        : null;
+    },
+  });
 }

@@ -46,9 +46,7 @@ export function PlacePage() {
 
   return (
     <div className="grid max-w-4xl gap-6">
-      <h1 className="rounded-card bg-brand px-6 py-4 text-center text-3xl text-white shadow-card">
-        {t('place.title')}
-      </h1>
+      <h1 className="page-banner">{t('place.title')}</h1>
 
       <Card>
         <section aria-labelledby="agenda-title" className="mx-auto grid max-w-md gap-2 text-center">

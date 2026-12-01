@@ -18,7 +18,7 @@ export function ObjectivesPage() {
   return (
     <div className="grid max-w-3xl gap-5">
       <header>
-        <h1 className="text-3xl">{t('citizenship.title')}</h1>
+        <h1 className="page-banner">{t('citizenship.title')}</h1>
         <p className="mt-1 text-muted">{t('citizenship.intro')}</p>
       </header>
       {state.isError && <ErrorMessage>{t('citizenship.loadError')}</ErrorMessage>}

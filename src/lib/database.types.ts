@@ -1305,6 +1305,11 @@ export type Database = {
         Args: { p_character_id: string; p_open: boolean }
         Returns: undefined
       }
+      achievements_state: { Args: { p_character_id: string }; Returns: Json }
+      city_counts: {
+        Args: never
+        Returns: { active: number; online: number; registered: number }[]
+      }
     }
     Enums: {
       [_ in never]: never

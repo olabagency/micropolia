@@ -7,7 +7,7 @@ export function CityPage() {
   return (
     <div className="grid gap-4">
       <header>
-        <h1 className="text-3xl">{t('city.pageTitle')}</h1>
+        <h1 className="page-banner">{t('city.pageTitle')}</h1>
         <p className="mt-1 text-muted">{t('city.hint')}</p>
       </header>
       <CityExplorer className="h-[68dvh] min-h-[420px]" />

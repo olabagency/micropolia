@@ -1,23 +1,10 @@
-import { BookOpen, Coffee, Croissant, UtensilsCrossed, type LucideIcon } from 'lucide-react';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Button, Card, ErrorMessage } from '../components/ui';
+import { ErrorMessage } from '../components/ui';
 import { EconomyPage } from '../features/economy/EconomyPage';
+import { ItemCard } from '../features/economy/ItemCard';
 import { useEconomyCommand } from '../features/economy/queries';
-import {
-  economyErrorKey,
-  formatMoney,
-  type EconomyState,
-  type Item,
-  type ItemKey,
-} from '../features/economy/state';
-import { useEffectsText } from '../features/needs/useEffectsText';
-
-const ICONS: Record<ItemKey, LucideIcon> = {
-  bread: Croissant,
-  meal: UtensilsCrossed,
-  coffee: Coffee,
-  novel: BookOpen,
-};
+import { economyErrorKey, formatMoney, type EconomyState } from '../features/economy/state';
 
 export function ShopPage() {
   const { t } = useTranslation();
@@ -31,30 +18,17 @@ export function ShopPage() {
 function Shop({ characterId, state }: { characterId: string; state: EconomyState }) {
   const { t } = useTranslation();
   const command = useEconomyCommand(characterId);
-  const bag = state.items.filter((item) => item.owned > 0);
+  const inBag = state.items.reduce((sum, item) => sum + item.owned, 0);
 
   return (
     <>
       {command.error && <ErrorMessage>{t(economyErrorKey(command.error.message))}</ErrorMessage>}
-      <section className="grid gap-3">
-        <h2 className="text-xl">{t('shop.bag')}</h2>
-        {bag.length === 0 ? (
-          <p className="text-muted">{t('shop.emptyBag')}</p>
-        ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            {bag.map((item) => (
-              <ItemCard
-                key={item.key}
-                item={item}
-                detail={t('shop.owned', { count: item.owned })}
-                label={t('shop.use')}
-                disabled={command.isPending}
-                onClick={() => command.mutate({ type: 'use_item', item: item.key })}
-              />
-            ))}
-          </ul>
-        )}
-      </section>
+      <p className="text-muted">
+        {t('shop.bagLink', { count: inBag })}{' '}
+        <Link to="/sac" className="font-semibold text-link underline">
+          {t('shop.openBag')}
+        </Link>
+      </p>
       <section className="grid gap-3">
         <h2 className="text-xl">{t('shop.stall')}</h2>
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -79,37 +53,5 @@ function Shop({ characterId, state }: { characterId: string; state: EconomyState
         </ul>
       </section>
     </>
-  );
-}
-
-type CardProps = {
-  item: Item;
-  detail: string;
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-};
-
-function ItemCard({ item, detail, label, disabled, onClick }: CardProps) {
-  const { t } = useTranslation();
-  const effects = useEffectsText();
-  const Icon = ICONS[item.key];
-  const name = t(`shop.items.${item.key}`);
-  return (
-    <li>
-      <Card>
-        <div className="grid gap-2">
-          <span className="grid size-11 place-items-center rounded-control bg-economie-tint text-economie-text">
-            <Icon aria-hidden size={22} />
-          </span>
-          <h3 className="font-semibold">{name}</h3>
-          <p className="text-sm text-muted">{effects(item.effects)}</p>
-          <p className="font-semibold text-economie-text">{detail}</p>
-          <Button aria-label={`${label} : ${name}`} disabled={disabled} onClick={onClick}>
-            {label}
-          </Button>
-        </div>
-      </Card>
-    </li>
   );
 }

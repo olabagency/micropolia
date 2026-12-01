@@ -67,7 +67,7 @@ function Editor({ character, profile }: EditorProps) {
 
   return (
     <div className="grid max-w-3xl gap-5">
-      <h1 className="text-3xl">{t('profile.editorTitle')}</h1>
+      <h1 className="page-banner">{t('profile.editorTitle')}</h1>
       <p className="text-muted">{t('profile.editorIntro')}</p>
       <Card>
         <div className="grid gap-5">

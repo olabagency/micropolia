@@ -65,6 +65,78 @@
   background-clip: text;
 }
 
+/* Style dessin animé : relief sous les éléments, reflets et contours francs. Palette du site. */
+@utility candy {
+  display: flex;
+  min-height: 2.75rem;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  padding: 0.5rem 1rem;
+  text-align: center;
+  font-weight: 800;
+  color: #fff;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand-from) 62%, #fff) 0%,
+    var(--brand-from) 42%,
+    var(--brand-to) 100%
+  );
+  box-shadow:
+    0 4px 0 0 rgb(24 18 80 / 55%),
+    inset 0 2px 0 0 rgb(255 255 255 / 45%);
+  text-shadow: 0 2px 0 rgb(24 18 80 / 45%);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+
+/* Page ouverte : même bouton, en rouge framboise. */
+@utility candy-hot {
+  background-image: linear-gradient(180deg, #ff86b0 0%, var(--famille-strong) 52%, #8f0f4a 100%);
+}
+
+/* Bandeau de titre de page. */
+@utility page-banner {
+  border-radius: 1.25rem;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff !important;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand-from) 62%, #fff) 0%,
+    var(--brand-from) 45%,
+    var(--brand-to) 100%
+  );
+  box-shadow:
+    0 5px 0 0 rgb(24 18 80 / 50%),
+    inset 0 2px 0 0 rgb(255 255 255 / 45%);
+  text-shadow: 0 2px 0 rgb(24 18 80 / 45%);
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .candy:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 0 0 rgb(24 18 80 / 55%),
+      inset 0 2px 0 0 rgb(255 255 255 / 45%);
+  }
+}
+
+.candy:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 0 rgb(24 18 80 / 55%),
+    inset 0 2px 0 0 rgb(255 255 255 / 45%);
+}
+
 /* Bouton qui attend une réponse : clignotement lent, seulement si les animations sont permises. */
 @media (prefers-reduced-motion: no-preference) {
   .attention {

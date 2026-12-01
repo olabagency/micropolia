@@ -18,6 +18,7 @@ export const ENTRY_TYPES = [
   'profile_published',
   'comment_received',
   'comment_approved',
+  'achievement',
   'interaction_received',
   'interaction_sent',
   'note',
@@ -67,6 +68,10 @@ export function describeEntry(entry: JournalEntry, t: Translate): string {
     case 'objective':
       return t('journal.events.objective', {
         objective: t(`citizenship.objectives.${text(d, 'objective')}.title`),
+      });
+    case 'achievement':
+      return t('journal.events.achievement', {
+        achievement: t(`achievements.items.${text(d, 'achievement')}.name`),
       });
     case 'level_up':
       return t('journal.events.level_up', { level: t(`citizenship.levels.${text(d, 'level')}`) });

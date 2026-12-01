@@ -28,7 +28,7 @@ export function SettingsPage() {
           {t('menu.back')}
         </Link>
       </header>
-      <h1 className="text-3xl">{t('menu.title')}</h1>
+      <h1 className="page-banner">{t('menu.title')}</h1>
       <Link to="/profil" className={buttonStyles.primary}>
         <UserRound aria-hidden size={18} />
         {t('profile.mine')}

@@ -7,6 +7,7 @@ import {
   HeartHandshake,
   House,
   Briefcase,
+  Medal,
   MessageSquare,
   PenLine,
   Receipt,
@@ -56,6 +57,7 @@ const ICONS: Record<EntryType, LucideIcon> = {
   profile_published: UserRound,
   comment_received: MessageSquare,
   comment_approved: CheckCheck,
+  achievement: Medal,
   interaction_received: Heart,
   interaction_sent: HeartHandshake,
   note: PenLine,
@@ -88,7 +90,7 @@ function Journal({ characterId }: { characterId: string }) {
   return (
     <div className="grid max-w-3xl gap-5">
       <header>
-        <h1 className="text-3xl">{t('journal.title')}</h1>
+        <h1 className="page-banner">{t('journal.title')}</h1>
         <p className="mt-1 text-muted">{t('journal.intro')}</p>
         {summary.data && summary.data.first_at && (
           <p className="mt-1 text-sm font-semibold">

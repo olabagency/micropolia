@@ -297,6 +297,21 @@ Première version, dans la palette et la maquette existantes : on ajoute du jeu 
 - **Accessibilité** : la barre est un groupe d'onglets (`tablist`) dans une balise `nav` ; flèches, début et fin au clavier ; mouvements supprimés si le système demande moins d'animations.
 - La barre du haut n'affiche plus que des icônes sur petit écran, puisque la barre du bas porte les noms.
 
+### Organisation de l'écran, d'après une capture (1er décembre 2026)
+
+**Cette organisation remplace** la barre latérale à cinq entrées, le menu horizontal fixe et le bandeau joueur de la barre latérale (décisions antérieures du même jour). Elle s'inspire de l'*agencement* d'une capture fournie par le porteur du projet, jamais de son graphisme, de ses noms ni de ses illustrations. Style demandé : dessin animé, **avec notre palette violet et bleu**.
+
+- **Barre du haut** (toutes les pages) : emblème et nom du jeu, nom du personnage, Paramètres, Déconnexion ; à droite, **Inscrits, Actifs, Connectés** et la date et l'heure de la cité. Fond violet nuit fixe, chiffres dorés (contraste élevé en thème clair comme sombre).
+- **Compteurs** (`city_counts`, totaux sans aucun nom) : *inscrits* = comptes ; *actifs* = connectés au moins une fois depuis 7 jours ; *connectés* = présents depuis moins d'une heure.
+- **Quatre grandes icônes** sous la barre, sur toutes les pages : **Plan des rues, Boîte postale, Place publique, Journal de bord**.
+- **Menu de gauche en trois groupes** de gros boutons « bonbon » (la page ouverte passe en framboise) : *Accueil, Objectifs, Succès* / *Mon sac, Mon profil, Chez moi, Ma famille, Mon boulot* / *Kiosque, Centre commercial, FAQ*, plus Discord si un lien est donné (`VITE_DISCORD_URL`). Sur petit écran : un bouton de la barre du haut déplie ce menu, et la barre du bas reste. **Ma famille** et **Kiosque** sont des pages d'attente. Les services restent accessibles depuis le plan.
+- **Accueil** : un guide (bulle : rang actuel et prochain objectif) et une mascotte (astuce du jour, huit au choix) avant le plan de la cité. Il remplace la carte « Tes premiers pas ».
+- **Bandeau de titre** sur chaque page (`page-banner`) ; **cartes** à contour franc et relief ; **boutons** à relief (`candy`).
+- **Succès** (`/succes`) : 12 médailles de bronze, d'argent et d'or, déduites par le serveur comme les objectifs (`achievements`, `character_achievements`), avec leur progression. Elles figurent au journal de bord. Sans récompense en argent. Les notifications de fête ne les couvrent pas encore.
+- **Mon sac** (`/sac`) : les objets achetés, à utiliser ; le centre commercial ne garde que l'étal.
+- **FAQ** (`/faq`) : 15 questions rédigées, qui se déplient. Textes à relire et à compléter au fil des fonctions.
+- **Illustrations** : sept images à fournir (quatre icônes, guide, mascotte, emblème). Elles se déposent dans `src/assets/illustrations/` et remplacent seules les dessins provisoires ; fiche et prompts dans [docs/illustrations.md](docs/illustrations.md).
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.
