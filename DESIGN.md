@@ -279,6 +279,16 @@ Première version, dans la palette et la maquette existantes : on ajoute du jeu 
 - **Boutons à relief** : ils s'enfoncent à l'appui. Les **objectifs** se présentent en quêtes, avec leur récompense en points.
 - Pas de points ni de récompense en argent : l'équilibre de l'économie n'est pas réglé.
 
+### Gestes amicaux entre citoyens (codés en P1, avancés depuis la P4 le 1er décembre 2026)
+
+- **Cinq gestes** (catalogue `interaction_types`, une ligne par geste) : faire coucou, faire un câlin, faire un bisou, taper dans la main, applaudir. Ils s'envoient depuis « Actions » sur la Place publique et depuis un profil. Aucun texte libre : rien à modérer.
+- **Composant PulseHeart de React Bits**, porté en TypeScript (`src/components/react-bits/`), avec son CSS d'origine : le geste « se remplit » quand il est fait, et le nombre est celui des gestes de ce type que le citoyen a reçus. Les couleurs viennent de nos jetons. **Licence de React Bits à vérifier avant toute diffusion publique.** Dépendance : `@hugeicons/core-free-icons`.
+- **Consentement** : le destinataire peut refuser tous les gestes (réglage dans l'éditeur de profil ; par défaut, il les accepte). Un blocage, dans un sens ou dans l'autre, ou un personnage masqué par la modération, les empêche. Le geste ne s'envoie qu'à un autre joueur, jamais à soi-même.
+- **Anti-abus** : chaque geste a un délai d'attente par destinataire (coucou 15 min, tope-là et applaudir 30 min, câlin et bisou 60 min), et un joueur ne peut pas envoyer plus de 40 gestes par 24 heures. Un geste « rempli » signifie « déjà fait » et se rouvre à la fin du délai.
+- **Écriture par le serveur seul** (`send_interaction`) ; l'expéditeur est verrouillé le temps de l'envoi pour que le délai et le plafond tiennent même en cas de requêtes simultanées.
+- **Journal de bord** : chaque geste laisse une ligne chez l'expéditeur et chez le destinataire (« Tu as fait un câlin à … », « … t'a fait un câlin »). Le nom de l'autre disparaît s'il est devenu bloqué ou masqué.
+- **Pas encore fait** : gestes hostiles (prévus en P4 avec consentement renforcé, zones refuges et contre-mesures), notification en direct au destinataire (il le voit dans son journal), signalement d'un geste (le blocage suffit pour l'instant).
+
 ### Mise en page et textes
 
 - Priorité au mobile. À partir de 1024 px, une barre latérale de 248 px remplace la barre du bas ; la page fait 1440 px de large au maximum.

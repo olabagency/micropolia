@@ -6,6 +6,8 @@ import { Collapse } from '../components/motion/Collapse';
 import { StaggerItem, StaggerList } from '../components/motion/Stagger';
 import { Card, ErrorMessage } from '../components/ui';
 import { isLevel } from '../features/citizenship/state';
+import { InteractionBar } from '../features/interactions/InteractionBar';
+import { useMyCharacters } from '../features/character/queries';
 import { PlayerActions } from '../features/moderation/PlayerActions';
 import { useOnlinePlayers } from '../features/place/queries';
 import { sexStyle } from '../features/place/sex';
@@ -127,6 +129,7 @@ export function PlacePage() {
 
 function PlayerRow({ player }: { player: Player }) {
   const { t } = useTranslation();
+  const myId = useMyCharacters().data?.[0]?.id;
   const [open, setOpen] = useState(false);
   const style = sexStyle(player.sex);
   const name = `${player.first_name} ${player.last_name}`;
@@ -195,6 +198,9 @@ function PlayerRow({ player }: { player: Player }) {
               </Link>
             )}
           </div>
+          {!player.is_mine && myId && (
+            <InteractionBar myCharacterId={myId} otherId={player.character_id} />
+          )}
           {!player.is_mine && <PlayerActions characterId={player.character_id} name={name} />}
         </div>
       </Collapse>

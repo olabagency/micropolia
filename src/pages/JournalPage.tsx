@@ -3,6 +3,8 @@ import {
   DoorOpen,
   HandCoins,
   HandHeart,
+  Heart,
+  HeartHandshake,
   House,
   Briefcase,
   MessageSquare,
@@ -54,6 +56,8 @@ const ICONS: Record<EntryType, LucideIcon> = {
   profile_published: UserRound,
   comment_received: MessageSquare,
   comment_approved: CheckCheck,
+  interaction_received: Heart,
+  interaction_sent: HeartHandshake,
   note: PenLine,
 };
 const TONES: Record<Category, string> = {

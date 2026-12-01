@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import { Button, buttonStyles, Card, ErrorMessage } from '../components/ui';
 import { useMyCharacters } from '../features/character/queries';
+import { useMyInteractionsOpen, useSetInteractionsOpen } from '../features/interactions/queries';
 import { BANNERS, BIO_MAX, MOODS } from '../features/profile/options';
 import { ProfileCard } from '../features/profile/ProfileCard';
 import { profileErrorKey, useMyProfile, useProfileCommand } from '../features/profile/queries';
@@ -34,6 +35,8 @@ type EditorProps = {
 function Editor({ character, profile }: EditorProps) {
   const { t } = useTranslation();
   const command = useProfileCommand(character.id);
+  const gestures = useMyInteractionsOpen(character.id);
+  const setGestures = useSetInteractionsOpen(character.id);
   const [banner, setBanner] = useState(profile.draft_banner);
   const [mood, setMood] = useState<string | null>(profile.draft_mood);
   const [bio, setBio] = useState(profile.draft_bio);
@@ -179,6 +182,15 @@ function Editor({ character, profile }: EditorProps) {
               }
             />
             {t('profile.commentsOpen')}
+          </label>
+          <label className="inline-flex min-h-11 items-center gap-2">
+            <input
+              type="checkbox"
+              checked={gestures.data ?? true}
+              disabled={setGestures.isPending || gestures.data === undefined}
+              onChange={(event) => setGestures.mutate(event.target.checked)}
+            />
+            {t('interactions.setting')}
           </label>
           {profile.pending_comments > 0 && (
             <p className="font-semibold">

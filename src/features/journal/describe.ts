@@ -18,6 +18,8 @@ export const ENTRY_TYPES = [
   'profile_published',
   'comment_received',
   'comment_approved',
+  'interaction_received',
+  'interaction_sent',
   'note',
 ] as const;
 export type EntryType = (typeof ENTRY_TYPES)[number];
@@ -79,6 +81,14 @@ export function describeEntry(entry: JournalEntry, t: Translate): string {
         service: t(`services.offers.${text(d, 'job')}`),
         amount: formatMoney(amount(d)),
       });
+    case 'interaction_received':
+    case 'interaction_sent':
+      return t(
+        `interactions.types.${text(d, 'interaction')}.${entry.type === 'interaction_sent' ? 'sent' : 'received'}`,
+        {
+          other,
+        },
+      );
     case 'comment_received':
     case 'comment_approved':
       return t(`journal.events.${entry.type}`, { other });

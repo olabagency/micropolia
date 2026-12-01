@@ -1287,6 +1287,24 @@ export type Database = {
           type: string
         }[]
       }
+      interaction_state: {
+        Args: { p_character_id: string; p_other_id: string }
+        Returns: {
+          available_at: string | null
+          open: boolean
+          total: number
+          type: string
+        }[]
+      }
+      my_interactions_open: { Args: { p_character_id: string }; Returns: boolean }
+      send_interaction: {
+        Args: { p_receiver_id: string; p_sender_id: string; p_type: string }
+        Returns: string
+      }
+      set_interactions_open: {
+        Args: { p_character_id: string; p_open: boolean }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router';
 import { Card } from '../components/ui';
 import { buttonStyles } from '../components/ui';
 import { useMyCharacters } from '../features/character/queries';
+import { InteractionBar } from '../features/interactions/InteractionBar';
 import { PlayerActions } from '../features/moderation/PlayerActions';
 import { Comments } from '../features/profile/Comments';
 import { ProfileCard } from '../features/profile/ProfileCard';
@@ -51,7 +52,10 @@ export function ProfilePage() {
         </Link>
       ) : (
         <Card>
-          <PlayerActions characterId={data.character_id} name={name} />
+          <div className="grid gap-4">
+            <InteractionBar myCharacterId={myId} otherId={data.character_id} />
+            <PlayerActions characterId={data.character_id} name={name} />
+          </div>
         </Card>
       )}
       {!data.published && !data.is_mine ? (

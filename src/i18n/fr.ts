@@ -607,6 +607,48 @@ export const fr = {
       },
     },
   },
+  interactions: {
+    title: 'Gestes amicaux',
+    closed: 'Ce citoyen ne reçoit pas de gestes en ce moment.',
+    again: 'Encore {{minutes}} min',
+    loadError: 'Les gestes n’ont pas pu être chargés.',
+    setting: 'Accepter les gestes amicaux (câlin, bisou…) des autres citoyens',
+    types: {
+      wave: {
+        name: 'Faire coucou',
+        received: '{{other}} t’a fait coucou.',
+        sent: 'Tu as fait coucou à {{other}}.',
+      },
+      hug: {
+        name: 'Faire un câlin',
+        received: '{{other}} t’a fait un câlin.',
+        sent: 'Tu as fait un câlin à {{other}}.',
+      },
+      kiss: {
+        name: 'Faire un bisou',
+        received: '{{other}} t’a fait un bisou.',
+        sent: 'Tu as fait un bisou à {{other}}.',
+      },
+      high_five: {
+        name: 'Taper dans la main',
+        received: '{{other}} a tapé dans ta main.',
+        sent: 'Tu as tapé dans la main de {{other}}.',
+      },
+      cheer: {
+        name: 'Applaudir',
+        received: '{{other}} t’a applaudi.',
+        sent: 'Tu as applaudi {{other}}.',
+      },
+    },
+    errors: {
+      unknown_type: 'Ce geste n’existe pas.',
+      player_not_found: 'Ce citoyen n’est pas joignable.',
+      interactions_closed: 'Ce citoyen ne reçoit pas de gestes en ce moment.',
+      cooldown: 'Tu as déjà fait ce geste : réessaie un peu plus tard.',
+      too_many_interactions: 'Tu as fait beaucoup de gestes aujourd’hui. Reviens demain.',
+      unknown: 'Le geste n’a pas pu être envoyé. Réessaie dans un instant.',
+    },
+  },
   journal: {
     title: 'Journal de bord',
     intro:
@@ -647,6 +689,8 @@ export const fr = {
       profile_published: 'Tu as publié ton profil.',
       comment_received: '{{other}} a laissé un commentaire sur ton profil.',
       comment_approved: '{{other}} a approuvé ton commentaire.',
+      interaction_received: '',
+      interaction_sent: '',
       note: '',
       unknown: 'Un événement que cette version ne sait pas encore raconter.',
     },
