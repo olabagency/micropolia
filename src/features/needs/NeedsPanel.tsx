@@ -127,7 +127,7 @@ export function NeedsPanel({ characterId }: { characterId: string }) {
   );
 }
 
-function Gauge({ need }: { need: Need }) {
+export function Gauge({ need }: { need: Need }) {
   const { t } = useTranslation();
   const { icon: Icon, color } = NEEDS[need.key];
   return (

@@ -7,9 +7,17 @@ it('nomme et décrit chaque lieu, et n’ouvre que des écrans existants', () =>
   const keys = PLACES.map((p) => p.key).sort();
   expect(keys).toEqual(Object.keys(fr.city.places).sort());
   expect(keys).toEqual(Object.keys(fr.city.descriptions).sort());
-  expect(PLACES.flatMap((p) => p.to ?? []).sort()).toEqual(
-    ['/centre-commercial', '/logement', '/place', '/services', '/travail'].sort(),
-  );
+  // Chaque lieu a sa page, et chaque page annonce ce qui est prévu.
+  expect(new Set(PLACES.map((p) => p.to)).size).toBe(PLACES.length);
+  for (const place of PLACES.filter((p) => p.status === 'preview')) {
+    expect(place.features.length).toBeGreaterThan(0);
+    for (const feature of place.features) {
+      const texts = (
+        fr.placePages as unknown as Record<string, { features: Record<string, unknown> }>
+      )[place.key]!.features;
+      expect(texts[feature]).toBeDefined();
+    }
+  }
 });
 
 it('place chaque lieu dans un lot distinct de l’un des neuf îlots', () => {

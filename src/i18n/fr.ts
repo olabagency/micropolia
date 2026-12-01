@@ -443,6 +443,8 @@ export const fr = {
     close: 'Fermer la fiche',
     enter: 'Entrer',
     soonOpen: 'Ce lieu ouvrira bientôt ses portes.',
+    discover: 'Découvrir',
+    backToMap: 'Retour au plan',
     soon: 'Bientôt',
     descriptions: {
       home: 'Ton logement : repose-toi et paie ton loyer.',
@@ -507,6 +509,102 @@ export const fr = {
       own_comment: 'Un autre modérateur doit traiter ton propre commentaire.',
       comment_not_found: 'Ce commentaire n’existe plus.',
       unknown: 'L’action a échoué. Réessaie dans un instant.',
+    },
+  },
+  bank: {
+    statement: 'Relevé de compte',
+    empty: 'Aucun mouvement pour l’instant.',
+    loadError: 'Le relevé n’a pas pu être chargé.',
+    balanceAfter: 'Solde : {{balance}}',
+    kinds: {
+      starting_grant: 'Capital de départ',
+      salary: 'Salaire',
+      purchase: 'Achat',
+      service: 'Service',
+      rent: 'Loyer',
+    },
+  },
+  hospital: {
+    checkup: 'Bilan de santé',
+    allGood: 'Tu es en forme : rien à signaler.',
+  },
+  placePages: {
+    planned: 'À venir',
+    bank: {
+      intro: 'La banque s’étoffera. Ce qui est prévu :',
+      features: {
+        savings: { title: 'Épargne', body: 'Mets de l’argent de côté et fais-le fructifier.' },
+        loans: {
+          title: 'Prêts et dettes',
+          body: 'Emprunte pour te lancer, rembourse, ou fais crédit à d’autres.',
+        },
+      },
+    },
+    hospital: {
+      intro: 'Pour l’instant, l’hôpital te donne ton bilan de santé. Ce qui est envisagé :',
+      features: {
+        care: { title: 'Soins', body: 'Se faire soigner quand la santé baisse.' },
+      },
+    },
+    university: {
+      intro: 'L’université n’est pas encore ouverte. Ce qui est prévu :',
+      features: {
+        studies: { title: 'Études', body: 'Suivre des cursus pour progresser.' },
+        diplomas: { title: 'Diplômes', body: 'Décrocher des diplômes qui ouvrent des métiers.' },
+        careers: {
+          title: 'Arbre de métiers',
+          body: 'De nouveaux métiers, mieux payés, selon tes diplômes.',
+        },
+      },
+    },
+    press: {
+      intro: 'La presse n’est pas encore ouverte. Ce qui est prévu :',
+      features: {
+        paper: { title: 'Journal de la cité', body: 'Les nouvelles de Micropolia.' },
+        articles: {
+          title: 'Articles de joueurs',
+          body: 'Écrire, informer et faire parler de toi.',
+        },
+        reply: { title: 'Droit de réponse', body: 'Répondre à ce qui est publié sur toi.' },
+      },
+    },
+    cityHall: {
+      intro: 'La mairie n’est pas encore ouverte. Ce qui est prévu :',
+      features: {
+        elections: {
+          title: 'Élections',
+          body: 'Se présenter, faire campagne, voter et exercer un mandat.',
+        },
+        laws: {
+          title: 'Assemblée et lois',
+          body: 'Rédiger et voter des lois qui changent vraiment les règles.',
+        },
+      },
+    },
+    court: {
+      intro: 'Le palais de justice n’est pas encore ouvert. Ce qui est prévu :',
+      features: {
+        complaints: { title: 'Plaintes', body: 'Déposer plainte, preuves à l’appui.' },
+        trial: {
+          title: 'Procès',
+          body: 'Des procureurs, des avocats et des juges joués par des citoyens.',
+        },
+        sentences: { title: 'Peines', body: 'Amendes et prison temporaire.' },
+      },
+    },
+    docks: {
+      intro: 'Les Docks ne sont pas encore ouverts. Ce qui est prévu :',
+      features: {
+        factions: {
+          title: 'Factions et clans',
+          body: 'Rejoindre un clan, grimper dans sa hiérarchie.',
+        },
+        illicit: {
+          title: 'Actes illicites',
+          body: 'Vol, racket, extorsion : avec des coûts et des risques.',
+        },
+        territories: { title: 'Territoires', body: 'Contrôler des quartiers de la cité.' },
+      },
     },
   },
   citizenship: {

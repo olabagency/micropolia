@@ -15,10 +15,13 @@ import { supabase } from './lib/supabase';
 import { HomeLifePage } from './pages/HomeLifePage';
 import { HomePage } from './pages/HomePage';
 import { ModerationPage } from './pages/ModerationPage';
+import { BankPage } from './pages/BankPage';
 import { CityPage } from './pages/CityPage';
+import { HospitalPage } from './pages/HospitalPage';
 import { JobPage } from './pages/JobPage';
 import { ObjectivesPage } from './pages/ObjectivesPage';
 import { PlacePage } from './pages/PlacePage';
+import { PreviewPlacePage } from './pages/PreviewPlacePage';
 import { ProfileEditorPage } from './pages/ProfileEditorPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -62,6 +65,13 @@ export function App() {
               <Route path="/journal" element={<SoonPage page="journal" />} />
               <Route path="/objectifs" element={<ObjectivesPage />} />
               <Route path="/plan" element={<CityPage />} />
+              <Route path="/banque" element={<BankPage />} />
+              <Route path="/hopital" element={<HospitalPage />} />
+              <Route path="/universite" element={<PreviewPlacePage placeKey="university" />} />
+              <Route path="/presse" element={<PreviewPlacePage placeKey="press" />} />
+              <Route path="/mairie" element={<PreviewPlacePage placeKey="cityHall" />} />
+              <Route path="/justice" element={<PreviewPlacePage placeKey="court" />} />
+              <Route path="/docks" element={<PreviewPlacePage placeKey="docks" />} />
               <Route path="/place" element={<PlacePage />} />
               <Route path="/metier/:id" element={<JobPage />} />
               <Route path="/profil" element={<ProfileEditorPage />} />

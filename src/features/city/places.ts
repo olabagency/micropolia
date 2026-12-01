@@ -41,8 +41,12 @@ export type Place = {
   height: number;
   icon: LucideIcon;
   domain: Domain;
-  /** Écran du lieu ; absent tant qu'il n'est pas construit. */
-  to?: string;
+  /** Écran du lieu. */
+  to: string;
+  /** `open` : le lieu a déjà une vraie fonction. `preview` : page d'attente, fonction à venir. */
+  status: 'open' | 'preview';
+  /** Ce que le lieu proposera, d'après la roadmap (textes dans `placePages.<lieu>.features`). */
+  features: string[];
 };
 
 export const PLACES: Place[] = [
@@ -53,6 +57,8 @@ export const PLACES: Place[] = [
     icon: House,
     domain: 'vie',
     to: '/logement',
+    status: 'open',
+    features: [],
   },
   {
     key: 'work',
@@ -61,6 +67,8 @@ export const PLACES: Place[] = [
     icon: Briefcase,
     domain: 'economie',
     to: '/travail',
+    status: 'open',
+    features: [],
   },
   {
     key: 'bank',
@@ -68,6 +76,9 @@ export const PLACES: Place[] = [
     height: 92,
     icon: Landmark,
     domain: 'economie',
+    to: '/banque',
+    status: 'open',
+    features: ['savings', 'loans'],
   },
   {
     key: 'university',
@@ -75,8 +86,20 @@ export const PLACES: Place[] = [
     height: 72,
     icon: GraduationCap,
     domain: 'vie',
+    to: '/universite',
+    status: 'preview',
+    features: ['studies', 'diplomas', 'careers'],
   },
-  { key: 'hospital', lot: { block: [0, 1], slot: 'A' }, height: 84, icon: Hospital, domain: 'vie' },
+  {
+    key: 'hospital',
+    lot: { block: [0, 1], slot: 'A' },
+    height: 84,
+    icon: Hospital,
+    domain: 'vie',
+    to: '/hopital',
+    status: 'open',
+    features: ['care'],
+  },
   {
     key: 'square',
     lot: { block: [1, 1], slot: 'A' },
@@ -84,6 +107,8 @@ export const PLACES: Place[] = [
     icon: Users,
     domain: 'social',
     to: '/place',
+    status: 'open',
+    features: [],
   },
   {
     key: 'press',
@@ -91,6 +116,9 @@ export const PLACES: Place[] = [
     height: 62,
     icon: Newspaper,
     domain: 'social',
+    to: '/presse',
+    status: 'preview',
+    features: ['paper', 'articles', 'reply'],
   },
   {
     key: 'cityHall',
@@ -98,6 +126,9 @@ export const PLACES: Place[] = [
     height: 104,
     icon: Vote,
     domain: 'politique',
+    to: '/mairie',
+    status: 'preview',
+    features: ['elections', 'laws'],
   },
   {
     key: 'shop',
@@ -106,8 +137,19 @@ export const PLACES: Place[] = [
     icon: ShoppingBag,
     domain: 'economie',
     to: '/centre-commercial',
+    status: 'open',
+    features: [],
   },
-  { key: 'court', lot: { block: [1, 2], slot: 'A' }, height: 88, icon: Scale, domain: 'justice' },
+  {
+    key: 'court',
+    lot: { block: [1, 2], slot: 'A' },
+    height: 88,
+    icon: Scale,
+    domain: 'justice',
+    to: '/justice',
+    status: 'preview',
+    features: ['complaints', 'trial', 'sentences'],
+  },
   {
     key: 'services',
     lot: { block: [1, 2], slot: 'B' },
@@ -115,8 +157,19 @@ export const PLACES: Place[] = [
     icon: HandHeart,
     domain: 'social',
     to: '/services',
+    status: 'open',
+    features: [],
   },
-  { key: 'docks', lot: { block: [2, 2], slot: 'A' }, height: 38, icon: Ship, domain: 'pegre' },
+  {
+    key: 'docks',
+    lot: { block: [2, 2], slot: 'A' },
+    height: 38,
+    icon: Ship,
+    domain: 'pegre',
+    to: '/docks',
+    status: 'preview',
+    features: ['factions', 'illicit', 'territories'],
+  },
 ];
 
 /** Classes complètes, pour que Tailwind les génère. */

@@ -1250,6 +1250,16 @@ export type Database = {
         Returns: undefined
       }
       touch_presence: { Args: { p_character_id: string }; Returns: undefined }
+      my_statement: {
+        Args: { p_character_id: string }
+        Returns: {
+          amount_cents: number
+          balance_after_cents: number
+          created_at: string
+          id: number
+          kind: string
+        }[]
+      }
       citizenship_state: { Args: { p_character_id: string }; Returns: Json }
     }
     Enums: {

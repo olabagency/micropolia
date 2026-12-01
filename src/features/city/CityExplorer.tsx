@@ -283,7 +283,7 @@ export function CityExplorer({ className, interactive = true }: Props) {
       {interactive && <p className="text-sm text-muted">{t('city.controls')}</p>}
 
       <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-        {PLACES.map(({ key, icon: Icon, domain, to }) => {
+        {PLACES.map(({ key, icon: Icon, domain, to, status }) => {
           const content = (
             <>
               <span
@@ -295,20 +295,18 @@ export function CityExplorer({ className, interactive = true }: Props) {
                 <span className="block text-sm font-semibold break-words">
                   {t(`city.places.${key}`)}
                 </span>
-                {!to && <span className="block text-xs text-muted">{t('city.soon')}</span>}
+                {status === 'preview' && (
+                  <span className="block text-xs text-muted">{t('city.soon')}</span>
+                )}
               </span>
             </>
           );
           const box = 'flex min-h-14 items-center gap-2 rounded-control border p-2';
           return (
             <li key={key}>
-              {to ? (
-                <Link to={to} className={`${box} border-field-line`}>
-                  {content}
-                </Link>
-              ) : (
-                <div className={`${box} border-line`}>{content}</div>
-              )}
+              <Link to={to} className={`${box} border-field-line`}>
+                {content}
+              </Link>
             </li>
           );
         })}
@@ -360,7 +358,7 @@ function Pin({
 }) {
   const { t } = useTranslation();
   const Icon = place.icon;
-  const open = Boolean(place.to);
+  const open = place.status === 'open';
   const r = active ? 21 : 17;
   return (
     <g
@@ -423,18 +421,17 @@ function PlaceCard({ place, onClose }: { place: Place; onClose: () => void }) {
           <X aria-hidden size={20} />
         </button>
       </div>
-      {place.to ? (
-        <Link
-          to={place.to}
-          className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand px-5 font-semibold text-white shadow-card"
-        >
-          {t('city.enter')}
-        </Link>
-      ) : (
+      {place.status === 'preview' && (
         <p className="rounded-control bg-page px-4 py-2.5 text-center text-sm font-semibold text-muted">
           {t('city.soonOpen')}
         </p>
       )}
+      <Link
+        to={place.to}
+        className="inline-flex min-h-11 items-center justify-center rounded-control bg-brand px-5 font-semibold text-white shadow-card"
+      >
+        {t(place.status === 'preview' ? 'city.discover' : 'city.enter')}
+      </Link>
     </div>
   );
 }
